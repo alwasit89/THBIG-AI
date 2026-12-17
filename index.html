@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#0b0b12">
+<title>THBIG AI – صور وفيديوهات إعلانية</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b12;--card:#161622;--card2:#1e1e2e;--line:#2a2a3d;--txt:#f3f3f7;--mut:#9a9ab0;--gold:#e0b04a;--vio:#8b5cf6;--pink:#ec4899}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:Cairo,system-ui,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh}
+.app{max-width:480px;margin:auto;padding:14px 14px 90px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.logo{font-weight:800;font-size:22px}.logo b{background:linear-gradient(90deg,var(--gold),var(--pink));-webkit-background-clip:text;color:transparent}
+.back{background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:6px 14px;font-family:inherit;font-size:14px}
+h2{font-size:18px;margin:18px 0 10px}
+.hero{background:linear-gradient(135deg,var(--vio),var(--pink));border-radius:20px;padding:20px;display:flex;align-items:center;gap:14px;cursor:pointer}
+.hero .plus{width:52px;height:52px;border-radius:16px;background:#fff3;display:grid;place-items:center;font-size:30px}
+.hero h3{font-size:18px}.hero p{font-size:13px;opacity:.9}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;cursor:pointer}
+.tile .ic{font-size:28px;margin-bottom:6px}.tile h4{font-size:15px}.tile p{font-size:12px;color:var(--mut)}
+.row{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
+.chip{flex:0 0 auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:13px;cursor:pointer}
+.view{display:none}.view.on{display:block}
+label{display:block;font-size:13px;color:var(--mut);margin:12px 0 5px}
+input,textarea,select{width:100%;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:11px;font-family:inherit;font-size:15px}
+textarea{min-height:90px;resize:vertical}
+.btn{width:100%;margin-top:14px;border:0;border-radius:14px;padding:14px;font-family:inherit;font-size:16px;font-weight:800;color:#fff;background:linear-gradient(90deg,var(--vio),var(--pink));cursor:pointer}
+.btn.sec{background:var(--card2);border:1px solid var(--line);font-weight:600;font-size:14px}
+.btn:disabled{opacity:.5}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:flex;gap:6px}.seg button{flex:1;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:9px 4px;font-family:inherit;font-size:13px}
+.seg button.on{border-color:var(--gold);color:var(--gold)}
+.status{font-size:13px;color:var(--gold);margin-top:10px;min-height:18px}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.res .it{background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.res img{width:100%;display:block;background:#222}
+.res .acts{display:flex}.res .acts button{flex:1;background:none;border:0;border-top:1px solid var(--line);color:var(--txt);padding:8px 2px;font-family:inherit;font-size:12px}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.th{position:relative;width:72px}.th img{width:72px;height:72px;object-fit:cover;border-radius:10px;display:block}
+.th .x{position:absolute;top:-6px;left:-6px;background:#e11d48;color:#fff;border:0;border-radius:50%;width:22px;height:22px;font-size:13px}
+.th input{margin-top:4px;padding:4px;font-size:11px;border-radius:6px}
+video{width:100%;border-radius:14px;margin-top:12px;background:#000}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:10px}
+.card pre{white-space:pre-wrap;font-family:inherit;font-size:14px;line-height:1.7}
+.card .cp{margin-top:8px;background:var(--card2);border:1px solid var(--line);color:var(--gold);border-radius:10px;padding:6px 12px;font-family:inherit}
+.card small{color:var(--gold);font-weight:600}
+.draft{display:flex;gap:10px;align-items:center}
+.draft img{width:56px;height:56px;border-radius:10px;object-fit:cover;background:#222}
+.draft div{flex:1}.draft p{font-size:12px;color:var(--mut)}
+.draft button{background:none;border:0;font-size:20px;color:var(--mut)}
+.empty{color:var(--mut);text-align:center;padding:40px 0;font-size:14px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#11111bf2;border-top:1px solid var(--line);display:flex;justify-content:center;backdrop-filter:blur(8px)}
+nav div{display:flex;max-width:480px;width:100%}
+nav button{flex:1;background:none;border:0;color:var(--mut);font-family:inherit;font-size:12px;padding:8px 0 12px}
+nav button span{display:block;font-size:22px}nav button.on{color:var(--gold)}
+.hint{font-size:12px;color:var(--mut);margin-top:6px}
+.logoPrev{width:64px;height:64px;border-radius:12px;object-fit:contain;background:#222;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- HOME -->
+<section class="view on" id="v-home">
+  <header><div class="logo"><b>THBIG</b> AI</div><span style="font-size:22px">✨</span></header>
+  <div class="hero" onclick="openVideo('marketing')">
+    <div class="plus">＋</div>
+    <div><h3>مشروع جديد</h3><p>أنشئ فيديو إعلاني لمنتجك في دقيقة</p></div>
+  </div>
+  <h2>ماذا تريد أن تنشئ؟</h2>
+  <div class="grid">
+    <div class="tile" onclick="openVideo('marketing')"><div class="ic">🎬</div><h4>فيديو تسويقي</h4><p>منتج + سعر + عرض</p></div>
+    <div class="tile" onclick="openVideo('img2vid')"><div class="ic">🖼️</div><h4>صورة إلى فيديو</h4><p>حوّل صورك لفيديو متحرك</p></div>
+    <div class="tile" onclick="openVideo('txt2vid')"><div class="ic">✍️</div><h4>نص إلى فيديو</h4><p>اكتب المشاهد والذكاء يصنعها</p></div>
+    <div class="tile" onclick="go('img')"><div class="ic">🎨</div><h4>صورة إعلانية AI</h4><p>صور منتجات احترافية</p></div>
+  </div>
+  <h2>أدوات</h2>
+  <div class="row">
+    <div class="chip" onclick="go('copy')">📝 نصوص إعلانية</div>
+    <div class="chip" onclick="go('img')">🖌️ بوستر بنص وسعر</div>
+    <div class="chip" onclick="go('templates')">📐 القوالب</div>
+    <div class="chip" onclick="go('profile')">🏷️ هوية المتجر</div>
+  </div>
+</section>
+
+<!-- IMAGE GEN -->
+<section class="view" id="v-img">
+  <header><div class="logo">🎨 صورة إعلانية</div><button class="back" onclick="go('home')">رجوع</button></header>
+  <label>صف المنتج أو الصورة</label>
+  <textarea id="ig-prompt" placeholder="مثال: زيت أرگان في قارورة زجاجية على خلفية رخامية"></textarea>
+  <div class="hint">يمكنك الكتابة بالعربية أو الفرنسية أو الإنجليزية (الإنجليزية تعطي نتائج أدق).</div>
+  <label>النمط</label>
+  <select id="ig-style">
+    <option value="studio">تصوير منتج استوديو</option>
+    <option value="luxury">إعلان فاخر</option>
+    <option value="nature">طبيعي مغربي</option>
+    <option value="minimal">بسيط (مينيمال)</option>
+    <option value="lifestyle">صورة حياة يومية</option>
+  </select>
+  <label>المقاس</label>
+  <div class="seg" id="ig-ratio"></div>
+  <div class="two">
+    <div><label>عنوان على الصورة (اختياري)</label><input id="ig-head" placeholder="عرض خاص"></div>
+    <div><label>السعر (اختياري)</label><input id="ig-price" placeholder="199 درهم"></div>
+  </div>
+  <label>عدد الصور</label>
+  <div class="seg" id="ig-count"></div>
+  <button class="btn" id="ig-go" onclick="genImages()">✨ أنشئ الصور</button>
+  <div class="status" id="ig-status"></div>
+  <div class="res" id="ig-res"></div>
+</section>
+
+<!-- VIDEO -->
+<section class="view" id="v-video">
+  <header><div class="logo" id="vd-title">🎬 فيديو</div><button class="back" onclick="go('home')">رجوع</button></header>
+  <div id="vd-mk">
+    <label>اسم المنتج</label><input id="vd-name" placeholder="زيت الأرگان الأصلي">
+    <label>الميزة أو العرض</label><input id="vd-offer" placeholder="100% طبيعي – توصيل مجاني">
+    <label>السعر</label><input id="vd-price" placeholder="149 درهم">
+  </div>
+  <div id="vd-txt">
+    <label>المشاهد: سطر لكل مشهد</label>
+    <textarea id="vd-lines" placeholder="قارورة زيت أرگان على طاولة خشبية&#10;امرأة تضع الزيت على شعرها&#10;شجرة أرگان في الصحراء المغربية"></textarea>
+    <div class="hint">الذكاء الاصطناعي يصنع صورة لكل مشهد ثم يحولها إلى فيديو متحرك.</div>
+    <label>نمط الصور</label>
+    <select id="vd-style">
+      <option value="studio">تصوير منتج استوديو</option><option value="luxury">إعلان فاخر</option>
+      <option value="nature">طبيعي مغربي</option><option value="lifestyle">حياة يومية</option><option value="cinematic">سينمائي</option>
+    </select>
+  </div>
+  <div id="vd-up">
+    <label id="vd-up-lbl">الصور (حتى 8)</label>
+    <input type="file" id="vd-file" accept="image/*" multiple onchange="addFiles(this.files)">
+    <div class="thumbs" id="vd-thumbs"></div>
+    <div class="hint" id="vd-up-hint">اكتب تحت كل صورة نصاً يظهر عليها (اختياري).</div>
+  </div>
+  <label>المقاس</label><div class="seg" id="vd-ratio"></div>
+  <label>مدة كل مشهد</label><div class="seg" id="vd-dur"></div>
+  <label>الحركة</label><div class="seg" id="vd-fx"></div>
+  <button class="btn" id="vd-go" onclick="makeVideo()">🎬 أنشئ الفيديو</button>
+  <button class="btn sec" onclick="saveDraft()">💾 حفظ في المسودات</button>
+  <div class="status" id="vd-status"></div>
+  <canvas id="cv" style="display:none"></canvas>
+  <div id="vd-out"></div>
+</section>
+
+<!-- COPY -->
+<section class="view" id="v-copy">
+  <header><div class="logo">📝 نصوص إعلانية</div><button class="back" onclick="go('home')">رجوع</button></header>
+  <label>اسم المنتج</label><input id="cp-name" placeholder="قفطان مغربي مطرز">
+  <label>أهم ميزة</label><input id="cp-benefit" placeholder="خياطة يدوية وثوب فاخر">
+  <div class="two">
+    <div><label>السعر</label><input id="cp-price" placeholder="890 درهم"></div>
+    <div><label>العرض</label><input id="cp-offer" placeholder="توصيل مجاني"></div>
+  </div>
+  <button class="btn" onclick="genCopy()">✨ اكتب لي الإعلانات</button>
+  <div id="cp-out"></div>
+</section>
+
+<!-- TEMPLATES -->
+<section class="view" id="v-templates">
+  <header><div class="logo">📐 القوالب</div></header>
+  <div id="tp-list"></div>
+</section>
+
+<!-- DRAFTS -->
+<section class="view" id="v-drafts">
+  <header><div class="logo">💾 المسودات</div></header>
+  <div id="dr-list"></div>
+</section>
+
+<!-- PROFILE -->
+<section class="view" id="v-profile">
+  <header><div class="logo">🏷️ هوية المتجر</div></header>
+  <div class="hint">تظهر هذه المعلومات تلقائياً في الفيديوهات والصور الإعلانية.</div>
+  <label>اسم المتجر</label><input id="pf-name">
+  <label>رقم الهاتف / واتساب</label><input id="pf-phone" dir="ltr">
+  <label>الموقع</label><input id="pf-site" dir="ltr">
+  <label>عبارة الطلب</label><input id="pf-cta">
+  <label>اللون الرئيسي</label><input id="pf-color" type="color" style="height:46px;padding:4px">
+  <label>الشعار (اختياري)</label><input type="file" accept="image/*" onchange="setLogo(this.files[0])">
+  <img id="pf-logo" class="logoPrev" style="display:none">
+  <button class="btn" onclick="saveProfile()">💾 حفظ</button>
+  <button class="btn sec" onclick="clearLogo()">إزالة الشعار</button>
+  <div class="status" id="pf-status"></div>
+</section>
+
+</div>
+
+<nav><div>
+  <button data-t="home" class="on" onclick="go('home')"><span>🏠</span>الرئيسية</button>
+  <button data-t="templates" onclick="go('templates')"><span>📐</span>القوالب</button>
+  <button data-t="drafts" onclick="go('drafts')"><span>💾</span>المسودات</button>
+  <button data-t="profile" onclick="go('profile')"><span>👤</span>حسابي</button>
+</div></nav>
+
+<script>
+const $=id=>document.getElementById(id);
+const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+
+/* ---------- profile ---------- */
+const defProfile={name:'THBIG STORE',phone:'+212671323730',site:'thbigprojects.com',cta:'اطلب الآن',color:'#e0b04a',logo:''};
+let P=Object.assign({},defProfile,LS.get('tai_profile',{}));
+let logoImg=null;
+function loadLogo(){logoImg=null;if(P.logo){const i=new Image();i.onload=()=>logoImg=i;i.src=P.logo}}
+function fillProfile(){$('pf-name').value=P.name;$('pf-phone').value=P.phone;$('pf-site').value=P.site;$('pf-cta').value=P.cta;$('pf-color').value=P.color;
+  const l=$('pf-logo');if(P.logo){l.src=P.logo;l.style.display='block'}else l.style.display='none'}
+function saveProfile(){P.name=$('pf-name').value.trim();P.phone=$('pf-phone').value.trim();P.site=$('pf-site').value.trim();P.cta=$('pf-cta').value.trim()||'اطلب الآن';P.color=$('pf-color').value;
+  $('pf-status').textContent=LS.set('tai_profile',P)?'✅ تم الحفظ':'⚠️ تعذر الحفظ (الشعار كبير جداً)';loadLogo()}
+async function setLogo(f){if(!f)return;P.logo=await shrink(f,400,'image/png');fillProfile();saveProfile()}
+function clearLogo(){P.logo='';fillProfile();saveProfile()}
+
+/* ---------- navigation ---------- */
+function go(v){document.querySelectorAll('.view').forEach(s=>s.classList.remove('on'));$('v-'+v).classList.add('on');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===v));
+  if(v==='drafts')renderDrafts();if(v==='profile')fillProfile();scrollTo(0,0)}
+
+/* ---------- segmented controls ---------- */
+function seg(id,opts,def){const el=$(id);el.innerHTML='';el.value=def;
+  opts.forEach(([v,t])=>{const b=document.createElement('button');b.textContent=t;b.className=v==def?'on':'';
+    b.onclick=()=>{el.value=v;[...el.children].forEach(c=>c.classList.remove('on'));b.classList.add('on')};el.appendChild(b)})}
+const RATIOS=[['9:16','ستوري 9:16'],['1:1','مربع 1:1'],['4:5','منشور 4:5'],['16:9','عريض 16:9']];
+const DIMS={'9:16':[720,1280],'1:1':[1080,1080],'4:5':[864,1080],'16:9':[1280,720]};
+seg('ig-ratio',RATIOS,'1:1');seg('ig-count',[[1,'1'],[2,'2'],[4,'4']],2);
+seg('vd-ratio',RATIOS,'9:16');seg('vd-dur',[[2,'2 ث'],[3,'3 ث'],[4,'4 ث'],[5,'5 ث']],3);
+seg('vd-fx',[['zoom','تكبير'],['pan','تحريك'],['mix','متنوع']],'mix');
+
+/* ---------- AI images (Pollinations, free, no key) ---------- */
+const STYLES={studio:'professional product photography, studio lighting, clean background, sharp focus, high detail',
+  luxury:'luxury advertising photo, elegant, gold accents, dramatic lighting, premium',
+  nature:'natural moroccan style, warm sunlight, earthy tones, artisanal, authentic',
+  minimal:'minimalist product shot, soft pastel background, soft shadows, modern',
+  lifestyle:'lifestyle advertising photo, real people, bright natural light, candid',
+  cinematic:'cinematic shot, film lighting, shallow depth of field, rich colors'};
+function aiURL(prompt,style,w,h,seed){const p=prompt+', '+(STYLES[style]||'')+', no text, no watermark';
+  return 'https://image.pollinations.ai/prompt/'+encodeURIComponent(p)+'?width='+w+'&height='+h+'&nologo=true&seed='+seed}
+function loadImg(src){return new Promise((res,rej)=>{const i=new Image();i.crossOrigin='anonymous';
+  const t=setTimeout(()=>rej(new Error('timeout')),90000);
+  i.onload=()=>{clearTimeout(t);res(i)};i.onerror=()=>{clearTimeout(t);rej(new Error('load'))};i.src=src})}
+async function loadRetry(src,n=2){for(let k=0;k<=n;k++){try{return await loadImg(src+(k?'&r='+k:''))}catch(e){if(k==n)throw e}}}
+
+async function genImages(){
+  const prompt=$('ig-prompt').value.trim();if(!prompt){alert('اكتب وصف الصورة أولاً');return}
+  const [w,h]=DIMS[$('ig-ratio').value];const n=+$('ig-count').value,style=$('ig-style').value;
+  const head=$('ig-head').value.trim(),price=$('ig-price').value.trim();
+  $('ig-go').disabled=true;$('ig-res').innerHTML='';$('ig-status').textContent='⏳ جاري إنشاء الصور... قد يستغرق 20–60 ثانية';
+  let done=0;
+  await Promise.all(Array.from({length:n},async(_,k)=>{
+    const seed=Math.floor(Math.random()*1e6);const url=aiURL(prompt,style,w,h,seed);
+    const box=document.createElement('div');box.className='it';box.innerHTML='<div style="aspect-ratio:'+w+'/'+h+';display:grid;place-items:center;color:#777">⏳</div>';$('ig-res').appendChild(box);
+    try{const img=await loadRetry(url);let out=url;
+      try{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(img,0,0,w,h);
+        if(head||price)drawPoster(x,w,h,head,price);out=c.toDataURL('image/jpeg',.92)}catch(e){}
+      box.innerHTML='';const im=document.createElement('img');im.src=out;box.appendChild(im);
+      const a=document.createElement('div');a.className='acts';
+      a.innerHTML='<button>⬇️ تحميل</button><button>🎬 لفيديو</button>';
+      a.children[0].onclick=()=>download(out,'thbig-ai-'+seed+'.jpg');
+      a.children[1].onclick=()=>{openVideo('img2vid',true);V.scenes.push({src:out,caption:head||''});renderThumbs()};
+      box.appendChild(a);
+    }catch(e){box.innerHTML='<div style="padding:20px;color:#f87171;font-size:13px">تعذر إنشاء الصورة، أعد المحاولة</div>'}
+    done++;$('ig-status').textContent=done<n?'⏳ تم '+done+' من '+n:'✅ جاهز'}));
+  $('ig-go').disabled=false}
+
+function drawPoster(x,w,h,head,price){
+  const g=x.createLinearGradient(0,h*.55,0,h);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.85)');x.fillStyle=g;x.fillRect(0,h*.55,w,h*.45);
+  x.direction='rtl';x.textAlign='center';const u=Math.min(w,h)/1080;
+  if(head){x.font='800 '+Math.round(78*u)+'px Cairo, sans-serif';x.fillStyle='#fff';
+    const L=wrap(x,head,w*.86);L.forEach((l,i)=>x.fillText(l,w/2,h-(price?250:150)*u-(L.length-1-i)*90*u))}
+  if(price){x.font='800 '+Math.round(64*u)+'px Cairo, sans-serif';const tw=x.measureText(price).width+60*u;
+    x.fillStyle=P.color;roundRect(x,w/2-tw/2,h-205*u,tw,95*u,24*u);x.fill();x.fillStyle='#111';x.fillText(price,w/2,h-135*u)}
+  x.font='600 '+Math.round(32*u)+'px Cairo, sans-serif';x.fillStyle='rgba(255,255,255,.9)';
+  x.fillText([P.name,P.phone].filter(Boolean).join('  •  '),w/2,h-55*u);
+  if(logoImg){const s=120*u;x.drawImage(logoImg,w-s-30*u,30*u,s,s*logoImg.height/logoImg.width)}}
+
+/* ---------- video ---------- */
+let V={mode:'marketing',scenes:[]};
+const MODES={marketing:'🎬 فيديو تسويقي',img2vid:'🖼️ صورة إلى فيديو',txt2vid:'✍️ نص إلى فيديو'};
+function openVideo(mode,keep){if(!keep||V.mode!==mode)V={mode,scenes:keep?V.scenes:[]};V.mode=mode;
+  $('vd-title').textContent=MODES[mode];$('vd-mk').style.display=mode==='marketing'?'block':'none';
+  $('vd-txt').style.display=mode==='txt2vid'?'block':'none';$('vd-up').style.display=mode==='txt2vid'?'none':'block';
+  $('vd-up-lbl').textContent=mode==='marketing'?'صور المنتج (إن لم ترفع صوراً سيصنعها الذكاء الاصطناعي)':'الصور (حتى 8)';
+  $('vd-up-hint').style.display=mode==='img2vid'?'block':'none';
+  $('vd-out').innerHTML='';$('vd-status').textContent='';renderThumbs();go('video')}
+async function addFiles(fs){for(const f of [...fs]){if(V.scenes.length>=8)break;V.scenes.push({src:await shrink(f,1280),caption:''})}$('vd-file').value='';renderThumbs()}
+function renderThumbs(){const t=$('vd-thumbs');t.innerHTML='';V.scenes.forEach((s,i)=>{const d=document.createElement('div');d.className='th';
+  d.innerHTML='<img src="'+s.src+'"><button class="x">×</button>'+(V.mode==='img2vid'?'<input placeholder="نص">':'');
+  d.querySelector('.x').onclick=()=>{V.scenes.splice(i,1);renderThumbs()};
+  const inp=d.querySelector('input');if(inp){inp.value=s.caption||'';inp.oninput=()=>s.caption=inp.value}t.appendChild(d)})}
+
+function shrink(file,max,type='image/jpeg'){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{
+  const k=Math.min(1,max/Math.max(i.width,i.height));const c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);
+  c.getContext('2d').drawImage(i,0,0,c.width,c.height);res(c.toDataURL(type,.86))};i.onerror=rej;i.src=r.result};r.onerror=rej;r.readAsDataURL(file)})}
+
+async function buildScenes(W,H){
+  const st=$('vd-status');const out=[];
+  if(V.mode==='txt2vid'){
+    const lines=$('vd-lines').value.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,8);
+    if(!lines.length)throw new Error('اكتب مشهداً واحداً على الأقل');
+    let d=0;st.textContent='⏳ الذكاء الاصطناعي يصنع '+lines.length+' مشاهد...';
+    const imgs=await Promise.all(lines.map(l=>loadRetry(aiURL(l,$('vd-style').value,W,H,Math.floor(Math.random()*1e6))).then(i=>{d++;st.textContent='⏳ تم '+d+' من '+lines.length;return i})));
+    imgs.forEach((img,i)=>out.push({img,caption:''}));out.push({end:true});return out}
+  if(V.mode==='marketing'){
+    const name=$('vd-name').value.trim(),offer=$('vd-offer').value.trim(),price=$('vd-price').value.trim();
+    if(!name)throw new Error('اكتب اسم المنتج');
+    let imgs=[];
+    if(V.scenes.length){imgs=await Promise.all(V.scenes.map(s=>loadImg(s.src)))}
+    else{st.textContent='⏳ الذكاء الاصطناعي يصنع صور المنتج...';
+      const ps=[name+', product hero shot',name+', close-up detail',name+', in use, lifestyle'];
+      imgs=await Promise.all(ps.map((p,k)=>loadRetry(aiURL(p,k==2?'lifestyle':'studio',W,H,Math.floor(Math.random()*1e6)))))}
+    const caps=[name,offer,price?('بـ '+price+' فقط'):'',P.cta+' 📞'].filter(Boolean);
+    const n=Math.max(imgs.length,Math.min(caps.length,3));
+    for(let i=0;i<n;i++)out.push({img:imgs[i%imgs.length],caption:caps[i]||'',price:i===n-1&&price?price:''});
+    out.push({end:true,title:name,price});return out}
+  if(!V.scenes.length)throw new Error('أضف صورة واحدة على الأقل');
+  const imgs=await Promise.all(V.scenes.map(s=>loadImg(s.src)));
+  imgs.forEach((img,i)=>out.push({img,caption:V.scenes[i].caption||''}));out.push({end:true});return out}
+
+function drawCover(x,img,W,H,z,ox,oy){const s=Math.max(W/img.width,H/img.height)*z;const w=img.width*s,h=img.height*s;
+  x.drawImage(img,(W-w)/2+ox*(w-W)/2,(H-h)/2+oy*(h-H)/2,w,h)}
+function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
+
+function drawFrame(x,sc,i,t,W,H,fx){
+  const u=Math.min(W,H)/1080;x.save();x.direction='rtl';x.textAlign='center';x.textBaseline='alphabetic';
+  if(sc.end){
+    const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#0b0b12');g.addColorStop(1,'#2a1846');x.fillStyle=g;x.fillRect(0,0,W,H);
+    const a=Math.min(1,t*3);x.globalAlpha=a;let y=H*.32;
+    if(logoImg){const s=260*u;const lh=s*logoImg.height/logoImg.width;x.drawImage(logoImg,W/2-s/2,y-lh/2,s,lh);y+=lh/2+90*u}
+    x.font='800 '+Math.round(84*u)+'px Cairo, sans-serif';x.fillStyle=P.color;x.fillText(sc.title||P.name,W/2,y);y+=110*u;
+    if(sc.price){x.font='800 '+Math.round(70*u)+'px Cairo, sans-serif';x.fillStyle='#fff';x.fillText(sc.price,W/2,y);y+=110*u}
+    const sc2=1+.06*Math.sin(t*Math.PI*4);x.save();x.translate(W/2,y);x.scale(sc2,sc2);
+    x.font='800 '+Math.round(56*u)+'px Cairo, sans-serif';const tw=x.measureText(P.cta).width+90*u;
+    x.fillStyle=P.color;roundRect(x,-tw/2,-70*u,tw,100*u,50*u);x.fill();x.fillStyle='#111';x.fillText(P.cta,0,0);x.restore();y+=140*u;
+    x.font='600 '+Math.round(44*u)+'px Cairo, sans-serif';x.fillStyle='#fff';x.direction='ltr';
+    if(P.phone){x.fillText('📞 '+P.phone,W/2,y);y+=70*u}if(P.site)x.fillText('🌐 '+P.site,W/2,y);
+    x.restore();return}
+  const e=ease(t);let kind=fx==='mix'?(i%3==0?'zoom':i%3==1?'pan':'zoomout'):fx;
+  let z=1.08,ox=0,oy=0;
+  if(kind==='zoom')z=1.02+.16*e;else if(kind==='zoomout')z=1.18-.14*e;else{z=1.18;ox=(i%2?1:-1)*(e*2-1)}
+  x.fillStyle='#000';x.fillRect(0,0,W,H);drawCover(x,sc.img,W,H,z,ox,oy);
+  const g=x.createLinearGradient(0,H*.5,0,H);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.8)');x.fillStyle=g;x.fillRect(0,H*.5,W,H*.5);
+  if(sc.caption){const a=Math.min(1,t*4);x.globalAlpha=a;const dy=(1-a)*60*u;
+    x.font='800 '+Math.round(76*u)+'px Cairo, sans-serif';x.fillStyle='#fff';x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=18*u;
+    const L=wrap(x,sc.caption,W*.86);L.forEach((l,k)=>x.fillText(l,W/2,H-210*u-(L.length-1-k)*92*u+dy));x.shadowBlur=0;x.globalAlpha=1}
+  // brand bar
+  x.font='600 '+Math.round(30*u)+'px Cairo, sans-serif';x.fillStyle='rgba(255,255,255,.92)';
+  x.fillText([P.name,P.phone].filter(Boolean).join('  •  '),W/2,H-80*u);
+  x.fillStyle=P.color;x.fillRect(W*.3,H-55*u,W*.4,5*u);
+  if(logoImg){const s=130*u;x.globalAlpha=.95;x.drawImage(logoImg,W-s-28*u,28*u,s,s*logoImg.height/logoImg.width)}
+  x.restore()}
+
+function pickMime(){const c=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'];
+  for(const m of c)if(window.MediaRecorder&&MediaRecorder.isTypeSupported(m))return m;return ''}
+
+async function makeVideo(){
+  const st=$('vd-status'),btn=$('vd-go');if(!window.MediaRecorder){alert('متصفحك لا يدعم إنشاء الفيديو. استعمل Chrome.');return}
+  const [W,H]=DIMS[$('vd-ratio').value];const dur=+$('vd-dur').value*1000,fx=$('vd-fx').value;
+  btn.disabled=true;$('vd-out').innerHTML='';
+  try{await document.fonts.load('800 40px Cairo');}catch(e){}
+  let scenes;try{scenes=await buildScenes(W,H)}catch(e){st.textContent='⚠️ '+(e.message==='load'||e.message==='timeout'?'تعذر تحميل صورة من الذكاء الاصطناعي، أعد المحاولة':e.message);btn.disabled=false;return}
+  const cv=$('cv');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+  const mime=pickMime();const stream=cv.captureStream(30);const rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:5e6}:{});
+  const chunks=[];rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
+  const total=scenes.length*dur,FADE=400;
+  st.textContent='🎥 جاري تسجيل الفيديو... ابقَ في هذه الصفحة';
+  await new Promise(resolve=>{
+    rec.onstop=resolve;rec.start(250);const t0=performance.now();
+    (function loop(){const el=performance.now()-t0;
+      if(el>=total){drawFrame(x,scenes[scenes.length-1],scenes.length-1,1,W,H,fx);setTimeout(()=>rec.stop(),150);return}
+      const i=Math.floor(el/dur),t=(el%dur)/dur;drawFrame(x,scenes[i],i,t,W,H,fx);
+      const rem=dur-(el%dur);if(rem<FADE&&i<scenes.length-1){x.save();x.globalAlpha=1-rem/FADE;drawFrame(x,scenes[i+1],i+1,0,W,H,fx);x.restore()}
+      st.textContent='🎥 جاري التسجيل '+Math.min(100,Math.round(el/total*100))+'%';requestAnimationFrame(loop)})()});
+  const type=(rec.mimeType||mime||'video/webm').split(';')[0];const blob=new Blob(chunks,{type});const url=URL.createObjectURL(blob);
+  const ext=type.includes('mp4')?'mp4':'webm';
+  $('vd-out').innerHTML='<video controls playsinline loop src="'+url+'"></video>';
+  const b=document.createElement('button');b.className='btn';b.textContent='⬇️ تحميل الفيديو ('+ext.toUpperCase()+')';b.onclick=()=>download(url,'thbig-ai-video.'+ext);$('vd-out').appendChild(b);
+  st.textContent='✅ الفيديو جاهز'+(ext==='webm'?' — إن لم يقبله تطبيق ما، حوّله إلى MP4 أو ارفعه مباشرة على فيسبوك (يقبله)':'');
+  btn.disabled=false}
+
+/* ---------- helpers ---------- */
+function wrap(x,text,maxW){const ws=text.split(/\s+/);const L=[];let line='';
+  for(const w of ws){const t=line?line+' '+w:w;if(x.measureText(t).width>maxW&&line){L.push(line);line=w}else line=t}if(line)L.push(line);return L}
+function roundRect(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
+async function download(url,name){try{let href=url;if(url.startsWith('http')){const r=await fetch(url);href=URL.createObjectURL(await r.blob())}
+  const a=document.createElement('a');a.href=href;a.download=name;document.body.appendChild(a);a.click();a.remove()}catch(e){window.open(url,'_blank')}}
+
+/* ---------- copywriting ---------- */
+function genCopy(){
+  const n=$('cp-name').value.trim()||'منتجنا',b=$('cp-benefit').value.trim(),p=$('cp-price').value.trim(),o=$('cp-offer').value.trim();
+  const ph=P.phone,site=P.site,cta=P.cta;
+  const tag='#'+n.replace(/\s+/g,'_')+' #المغرب #تسوق_اونلاين #'+(P.name||'THBIG').replace(/\s+/g,'_');
+  const blocks=[
+   ['منشور فيسبوك / إنستغرام','✨ '+n+' ✨\n\n'+(b?'✅ '+b+'\n':'')+(o?'🚚 '+o+'\n':'')+(p?'💰 السعر: '+p+'\n':'')+'💵 الدفع عند الاستلام\n\n👈 '+cta+' عبر واتساب: '+ph+(site?'\n🌐 '+site:'')+'\n\n'+tag],
+   ['إعلان قصير (Reels / ستوري)','🔥 '+n+(p?' بـ '+p+' فقط':'')+'!\n'+(o||b||'الكمية محدودة')+' – '+cta+' 📲 '+ph],
+   ['رسالة واتساب','السلام عليكم 👋\nيسعدنا نقدّم ليكم '+n+(b?' – '+b:'')+'.\n'+(p?'الثمن: '+p+'\n':'')+(o?o+'\n':'')+'باش تطلب صيفط لينا: الاسم + المدينة + العنوان ✅'],
+   ['عناوين إعلانية','• '+n+' الذي تبحث عنه!\n• '+(b||'جودة عالية')+' بثمن مناسب\n• لا تفوّت العرض: '+(o||'الكمية محدودة')+'\n• '+n+'… جربه وما غاتندمش 💯'],
+   ['بالدارجة','واش كتقلب على '+n+'؟ 😍\n'+(b?b+' 👌\n':'')+(p?'غير بـ '+p+'\n':'')+'التوصيل لجميع المدن والخلاص عند الاستلام 🚚\nكليكي على الزر وطلب دابا!']];
+  $('cp-out').innerHTML='';blocks.forEach(([t,txt])=>{const c=document.createElement('div');c.className='card';
+    c.innerHTML='<small>'+t+'</small><pre></pre><button class="cp">📋 نسخ</button>';c.querySelector('pre').textContent=txt;
+    c.querySelector('.cp').onclick=e=>{navigator.clipboard.writeText(txt).then(()=>e.target.textContent='✅ تم النسخ')};$('cp-out').appendChild(c)})}
+
+/* ---------- templates ---------- */
+const TPL=[
+ {ic:'🔥',t:'عرض تخفيض',d:'فيديو تسويقي بسعر مشطوب',mode:'marketing',f:{name:'',offer:'تخفيض 30% لفترة محدودة',price:''}},
+ {ic:'🌿',t:'منتج طبيعي مغربي',d:'زيوت، عسل، أعشاب…',mode:'txt2vid',lines:'moroccan argan oil bottle on wooden table\nmoroccan woman applying natural oil on hair\nargan trees in moroccan countryside at sunset',style:'nature'},
+ {ic:'👗',t:'قفطان مغربي',d:'عرض أزياء تقليدية',mode:'txt2vid',lines:'elegant moroccan caftan with gold embroidery on mannequin\nmoroccan woman wearing luxury caftan in riad\nclose-up of handmade caftan embroidery details',style:'luxury'},
+ {ic:'🚀',t:'إطلاق منتج جديد',d:'مشاهد سينمائية',mode:'marketing',f:{name:'',offer:'جديد في المتجر',price:''}},
+ {ic:'🚚',t:'توصيل مجاني',d:'دفع عند الاستلام',mode:'marketing',f:{name:'',offer:'توصيل مجاني لجميع المدن – الدفع عند الاستلام',price:''}},
+ {ic:'💄',t:'مستحضرات تجميل',d:'صور فاخرة للمنتج',mode:'txt2vid',lines:'luxury skincare cream jar on marble with flowers\nwoman with glowing skin applying cream\nset of cosmetic products elegant display',style:'luxury'}];
+function renderTpl(){const l=$('tp-list');l.innerHTML='<div class="grid"></div>';TPL.forEach(tp=>{const d=document.createElement('div');d.className='tile';
+  d.innerHTML='<div class="ic">'+tp.ic+'</div><h4>'+tp.t+'</h4><p>'+tp.d+'</p>';d.onclick=()=>useTpl(tp);l.firstChild.appendChild(d)})}
+function useTpl(tp){openVideo(tp.mode);if(tp.f){$('vd-name').value=tp.f.name;$('vd-offer').value=tp.f.offer;$('vd-price').value=tp.f.price}
+  if(tp.lines){$('vd-lines').value=tp.lines;$('vd-style').value=tp.style}}
+
+/* ---------- drafts ---------- */
+function saveDraft(){const ds=LS.get('tai_drafts',[]);
+  const d={id:Date.now(),mode:V.mode,date:new Date().toLocaleString('ar-MA'),name:$('vd-name').value,offer:$('vd-offer').value,price:$('vd-price').value,
+    lines:$('vd-lines').value,style:$('vd-style').value,scenes:V.scenes};
+  ds.unshift(d);if(LS.set('tai_drafts',ds.slice(0,20)))$('vd-status').textContent='✅ حُفظ في المسودات';
+  else{d.scenes=[];ds[0]=d;$('vd-status').textContent=LS.set('tai_drafts',ds.slice(0,20))?'✅ حُفظ (بدون الصور، المساحة ممتلئة)':'⚠️ تعذر الحفظ'}}
+function renderDrafts(){const ds=LS.get('tai_drafts',[]),l=$('dr-list');if(!ds.length){l.innerHTML='<div class="empty">لا توجد مسودات بعد</div>';return}
+  l.innerHTML='';ds.forEach((d,i)=>{const c=document.createElement('div');c.className='card draft';
+    c.innerHTML='<img '+(d.scenes&&d.scenes[0]?'src="'+d.scenes[0].src+'"':'')+'><div><b></b><p></p></div><button>🗑️</button>';
+    c.querySelector('b').textContent=d.name||(d.lines||'').split('\n')[0]||MODES[d.mode];c.querySelector('p').textContent=MODES[d.mode]+' • '+d.date;
+    c.querySelector('button').onclick=e=>{e.stopPropagation();ds.splice(i,1);LS.set('tai_drafts',ds);renderDrafts()};
+    c.onclick=()=>{openVideo(d.mode);V.scenes=d.scenes||[];$('vd-name').value=d.name||'';$('vd-offer').value=d.offer||'';$('vd-price').value=d.price||'';
+      $('vd-lines').value=d.lines||'';$('vd-style').value=d.style||'studio';renderThumbs()};l.appendChild(c)})}
+
+loadLogo();renderTpl();
+</script>
+</body>
+</html>
