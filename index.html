@@ -3,435 +3,493 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<meta name="theme-color" content="#0b0b12">
-<title>THBIG AI – صور وفيديوهات إعلانية</title>
+<meta name="theme-color" content="#000000">
+<title>THBIG AI - استوديو الإعلانات</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b0b12;--card:#161622;--card2:#1e1e2e;--line:#2a2a3d;--txt:#f3f3f7;--mut:#9a9ab0;--gold:#e0b04a;--vio:#8b5cf6;--pink:#ec4899}
+:root{--bg:#000;--card:#1c1c1e;--card2:#26262a;--line:#2f2f34;--mut:#9a9aa2;--lime:#c6ff1a;--blue:#3d8bff;--pink:#a23bff}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:Cairo,system-ui,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh}
-.app{max-width:480px;margin:auto;padding:14px 14px 90px}
-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
-.logo{font-weight:800;font-size:22px}.logo b{background:linear-gradient(90deg,var(--gold),var(--pink));-webkit-background-clip:text;color:transparent}
-.back{background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:6px 14px;font-family:inherit;font-size:14px}
-h2{font-size:18px;margin:18px 0 10px}
-.hero{background:linear-gradient(135deg,var(--vio),var(--pink));border-radius:20px;padding:20px;display:flex;align-items:center;gap:14px;cursor:pointer}
-.hero .plus{width:52px;height:52px;border-radius:16px;background:#fff3;display:grid;place-items:center;font-size:30px}
-.hero h3{font-size:18px}.hero p{font-size:13px;opacity:.9}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;cursor:pointer}
-.tile .ic{font-size:28px;margin-bottom:6px}.tile h4{font-size:15px}.tile p{font-size:12px;color:var(--mut)}
-.row{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
-.chip{flex:0 0 auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:13px;cursor:pointer}
-.view{display:none}.view.on{display:block}
-label{display:block;font-size:13px;color:var(--mut);margin:12px 0 5px}
-input,textarea,select{width:100%;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:11px;font-family:inherit;font-size:15px}
-textarea{min-height:90px;resize:vertical}
-.btn{width:100%;margin-top:14px;border:0;border-radius:14px;padding:14px;font-family:inherit;font-size:16px;font-weight:800;color:#fff;background:linear-gradient(90deg,var(--vio),var(--pink));cursor:pointer}
-.btn.sec{background:var(--card2);border:1px solid var(--line);font-weight:600;font-size:14px}
-.btn:disabled{opacity:.5}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.seg{display:flex;gap:6px}.seg button{flex:1;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:9px 4px;font-family:inherit;font-size:13px}
-.seg button.on{border-color:var(--gold);color:var(--gold)}
-.status{font-size:13px;color:var(--gold);margin-top:10px;min-height:18px}
-.res{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.res .it{background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
-.res img{width:100%;display:block;background:#222}
-.res .acts{display:flex}.res .acts button{flex:1;background:none;border:0;border-top:1px solid var(--line);color:var(--txt);padding:8px 2px;font-family:inherit;font-size:12px}
-.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.th{position:relative;width:72px}.th img{width:72px;height:72px;object-fit:cover;border-radius:10px;display:block}
-.th .x{position:absolute;top:-6px;left:-6px;background:#e11d48;color:#fff;border:0;border-radius:50%;width:22px;height:22px;font-size:13px}
-.th input{margin-top:4px;padding:4px;font-size:11px;border-radius:6px}
-video{width:100%;border-radius:14px;margin-top:12px;background:#000}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:10px}
-.card pre{white-space:pre-wrap;font-family:inherit;font-size:14px;line-height:1.7}
-.card .cp{margin-top:8px;background:var(--card2);border:1px solid var(--line);color:var(--gold);border-radius:10px;padding:6px 12px;font-family:inherit}
-.card small{color:var(--gold);font-weight:600}
-.draft{display:flex;gap:10px;align-items:center}
-.draft img{width:56px;height:56px;border-radius:10px;object-fit:cover;background:#222}
-.draft div{flex:1}.draft p{font-size:12px;color:var(--mut)}
-.draft button{background:none;border:0;font-size:20px;color:var(--mut)}
-.empty{color:var(--mut);text-align:center;padding:40px 0;font-size:14px}
-nav{position:fixed;bottom:0;left:0;right:0;background:#11111bf2;border-top:1px solid var(--line);display:flex;justify-content:center;backdrop-filter:blur(8px)}
-nav div{display:flex;max-width:480px;width:100%}
-nav button{flex:1;background:none;border:0;color:var(--mut);font-family:inherit;font-size:12px;padding:8px 0 12px}
-nav button span{display:block;font-size:22px}nav button.on{color:var(--gold)}
-.hint{font-size:12px;color:var(--mut);margin-top:6px}
-.logoPrev{width:64px;height:64px;border-radius:12px;object-fit:contain;background:#222;margin-top:8px}
+html{overflow-x:hidden;width:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%}body{zoom:.86}.hs,.cards,.toolsPages{max-width:100%}section{overflow-x:hidden}body{background:var(--bg);color:#fff;font-family:Cairo,system-ui,sans-serif;padding-bottom:74px;min-height:100vh;overflow-x:hidden;max-width:520px;margin:0 auto;position:relative}
+button{font-family:inherit;cursor:pointer;border:0;color:inherit;background:none}
+input,textarea{font-family:inherit;font-size:15px}
+.screen{display:none;animation:fade .25s}.screen.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.hs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 14px}
+.hs::-webkit-scrollbar{display:none}
+/* banner */
+.banner{position:relative;height:200px;overflow:hidden;background:linear-gradient(180deg,#071a33 0,#0c3a4f 45%,#1b5f5a 70%,#d9e6ef 100%)}
+.banner:before{content:"";position:absolute;inset:0;background:radial-gradient(40% 30% at 30% 20%,rgba(80,255,180,.45),transparent 70%),radial-gradient(35% 25% at 70% 15%,rgba(120,120,255,.4),transparent 70%)}
+.banner .snow{position:absolute;inset:0;background-image:radial-gradient(2px 2px at 15% 20%,#fff,transparent),radial-gradient(2px 2px at 40% 10%,#fffc,transparent),radial-gradient(1.5px 1.5px at 65% 30%,#fff,transparent),radial-gradient(2px 2px at 85% 8%,#fffa,transparent),radial-gradient(1.5px 1.5px at 25% 50%,#fff9,transparent),radial-gradient(2px 2px at 55% 55%,#fffb,transparent)}
+.banner .hill{position:absolute;bottom:0;left:0;right:0;height:50px;background:radial-gradient(70% 100% at 30% 100%,#eef4f8 60%,transparent 61%),radial-gradient(60% 100% at 85% 100%,#dfeaf2 60%,transparent 61%)}
+.banner .art{position:absolute;right:24px;top:40px;font-size:66px;filter:drop-shadow(0 8px 18px #0008)}
+.banner .art2{position:absolute;right:110px;top:120px;font-size:34px}
+.banner h1{position:absolute;top:78px;left:18px;font-size:27px;font-weight:800;line-height:1.1;font-style:italic;color:#fff6e0;text-shadow:0 3px 0 #a07a3a,0 6px 20px #000a;direction:ltr}
+.crown{position:absolute;top:18px;left:16px;width:42px;height:42px;border-radius:12px;background:var(--lime);color:#000;display:grid;place-items:center;font-size:20px;z-index:2}
+.arrow{position:absolute;bottom:16px;left:16px;width:40px;height:40px;border-radius:50%;background:#fff3;backdrop-filter:blur(6px);border:2px solid #fff6;font-size:18px;z-index:2}
+.wrap{padding:0 14px}
+.toprow{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin:-8px 12px 0;position:relative;z-index:3}
+.bigbtn{height:64px;border-radius:20px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px;font-weight:700}
+.bigbtn.main{background:linear-gradient(100deg,#e2ff1a,#c3f72a 40%,#4a8cff);color:#000}
+.bigbtn.main i{background:#000;color:var(--lime);width:32px;height:32px;border-radius:9px;display:grid;place-items:center;font-style:normal;font-size:21px}
+.bigbtn.ad{background:linear-gradient(135deg,#f3f8f3,#d3ead9);color:#000;font-size:13px;line-height:1.3}
+.bigbtn.ad b{background:#000;color:#fff;border-radius:8px;padding:1px 5px;font-size:11px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 12px 0}
+.feat{background:var(--card);border-radius:18px;padding:18px 4px 12px;text-align:center;position:relative;font-size:13px;line-height:1.4}
+.feat .ic{font-size:27px;display:block;margin-bottom:6px}
+.feat .tag{position:absolute;top:-8px;right:10px;background:var(--pink);font-size:10px;font-weight:700;padding:0 10px;border-radius:9px}
+.toolsWrap{margin-top:18px}
+.toolsPages{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.toolsPages::-webkit-scrollbar{display:none}
+.tpage{min-width:100%;scroll-snap-align:start;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:0 6px;text-align:center}
+.tool{font-size:10.5px;color:#ddd;line-height:1.4}
+.tool .ic{font-size:25px;display:block;margin-bottom:5px;filter:grayscale(1) brightness(2)}
+.dots{display:flex;justify-content:center;gap:4px;margin:10px 0}
+.dots i{width:18px;height:5px;border-radius:5px;background:#444}
+.dots i.on{width:34px;background:#ddd}
+.tabs{display:flex;gap:20px;margin:16px 16px 10px;align-items:flex-end}
+.tabs button{color:var(--mut);font-size:16px;font-weight:600;position:relative;padding-bottom:6px}
+.tabs button.on{color:#fff;font-size:20px;font-weight:800}
+.tabs button.on:after{content:"";position:absolute;right:-4px;left:-4px;bottom:-2px;height:5px;border-radius:9px;background:linear-gradient(90deg,#2ecc71,var(--lime));transform:rotate(-3deg)}
+.cards{display:grid;grid-template-rows:1fr 1fr;grid-auto-flow:column;grid-auto-columns:46%;gap:10px;overflow-x:auto;padding:0 12px;scrollbar-width:none}
+.cards::-webkit-scrollbar{display:none}
+.tpl{height:112px;border-radius:20px;padding:11px;text-align:right;position:relative;overflow:hidden;font-weight:700;font-size:13px;line-height:1.4}
+.tpl .em{position:absolute;left:6px;bottom:-4px;font-size:40px}
+.tpl .go{position:absolute;bottom:10px;width:26px;height:26px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font-size:13px;inset-inline-end:10px}
+.sec{font-size:19px;font-weight:800;margin:22px 16px 10px}
+.sec span{color:#2ecc71}
+.picks .pk{min-width:36%;height:180px;border-radius:18px;scroll-snap-align:start;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:10px;font-weight:700;font-size:12px;text-align:right}
+.picks .pk .em{position:absolute;inset:0;display:grid;place-items:center;font-size:60px}
+.picks .pk span{position:relative;background:#0008;padding:3px 10px;border-radius:10px}
+.drafts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dr{background:var(--card);border-radius:18px;overflow:hidden}
+.dr img,.dr video{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:#111}
+.dr .aud{aspect-ratio:3/4;display:grid;place-items:center;font-size:50px;background:#151518}
+.dr .bar{display:flex;justify-content:space-between;align-items:center;padding:6px 10px;font-size:12px;color:var(--mut)}
+.dr .bar a,.dr .bar button{font-size:17px;color:#fff;text-decoration:none}
+.empty{color:var(--mut);text-align:center;padding:40px 10px;background:var(--card);border-radius:20px;font-size:14px;grid-column:1/-1}
+/* floating */
+.grab{position:fixed;left:12px;bottom:86px;z-index:15;text-align:center}
+.grab .box{font-size:38px;display:block;animation:bob 2s infinite}
+.grab b{background:#ff4d7d;color:#fff;font-size:10px;padding:1px 10px;border-radius:9px}
+.grab .x{position:absolute;top:-10px;left:-6px;width:20px;height:20px;border-radius:50%;background:#000;border:1px solid #555;font-size:13px}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.up{position:fixed;left:50%;transform:translateX(-50%);bottom:80px;width:42px;height:42px;border-radius:50%;background:#3a3a3e;font-size:18px;z-index:15;display:none}
+nav{position:fixed;bottom:0;right:0;left:0;max-width:520px;margin:0 auto;height:64px;background:#111113;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);z-index:20}
+nav button{color:var(--mut);font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;position:relative}
+nav button i{font-style:normal;font-size:20px}
+nav button.on{color:#fff}
+nav .dot{position:absolute;top:8px;right:calc(50% - 18px);width:12px;height:12px;border-radius:50%;background:#ff4d5e;border:3px solid #111113;display:none}
+/* forms */
+.head{display:flex;align-items:center;gap:12px;padding:18px 14px 8px}
+.head h2{font-size:18px;font-weight:800}
+.back{width:36px;height:36px;border-radius:12px;background:var(--card);font-size:20px}
+.panel{background:var(--card);border-radius:20px;padding:16px;margin:10px 14px}
+.l{display:block;font-size:14px;color:var(--mut);margin:12px 0 6px}
+.l:first-child{margin-top:0}
+textarea,input[type=text],input[type=password],input[type=number]{width:100%;background:var(--card2);border:1px solid var(--line);color:#fff;border-radius:14px;padding:12px}
+textarea{min-height:100px;resize:vertical}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:var(--card2);border:1px solid var(--line);padding:7px 14px;border-radius:30px;font-size:14px}
+.chip.on{background:var(--lime);color:#000;border-color:var(--lime);font-weight:700}
+.drop{border:2px dashed #444;border-radius:18px;padding:16px;text-align:center;color:var(--mut);font-size:14px;position:relative;min-height:70px}
+.drop img,.drop video{max-width:100%;max-height:200px;border-radius:12px;display:block;margin:0 auto}
+.drop .thumbs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.drop .thumbs img{width:70px;height:70px;object-fit:cover;margin:0}
+.drop input{position:absolute;inset:0;opacity:0;width:100%}
+.gen{width:calc(100% - 28px);margin:14px;height:50px;border-radius:16px;background:linear-gradient(100deg,#d4ff1a,#3d8bff);color:#000;font-size:16px;font-weight:800}
+.gen:disabled{opacity:.5}
+.status{margin:0 14px;text-align:center;color:var(--mut);font-size:14px;min-height:20px}
+.prog{height:6px;background:#222;border-radius:9px;margin:8px 14px;overflow:hidden;display:none}
+.prog div{height:100%;width:30%;background:linear-gradient(90deg,var(--lime),var(--blue));border-radius:9px;animation:load 1.4s infinite ease-in-out}
+@keyframes load{0%{margin-right:-30%}100%{margin-right:100%}}
+.result{margin:10px 14px}
+.result .one{margin-bottom:16px}
+.result img,.result video{width:100%;border-radius:18px;background:#111;display:block}
+.result audio{width:100%}
+.row{display:flex;gap:8px;margin-top:10px}
+.row button,.row a{flex:1;height:46px;border-radius:14px;background:var(--card2);font-weight:700;display:grid;place-items:center;color:#fff;text-decoration:none;font-size:14px}
+.row .pri{background:var(--lime);color:#000}
+.note{font-size:13px;color:var(--mut);line-height:1.7}
+.pre{white-space:pre-wrap;line-height:1.9;font-size:15px}
+.toast{position:fixed;bottom:80px;max-width:90%;right:50%;transform:translateX(50%);background:#fff;color:#000;padding:10px 18px;border-radius:30px;font-weight:700;font-size:14px;display:none;z-index:60;}
+.modal{position:fixed;inset:0;background:#000c;z-index:50;display:none;align-items:center;justify-content:center;padding:24px}
+.modal .in{background:var(--card);border-radius:24px;padding:22px;width:100%;max-width:380px;text-align:center}
+.modal .in .big{font-size:60px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 </style>
 </head>
 <body>
-<div class="app">
 
-<!-- HOME -->
-<section class="view on" id="v-home">
-  <header><div class="logo"><b>THBIG</b> AI</div><span style="font-size:22px">✨</span></header>
-  <div class="hero" onclick="openVideo('marketing')">
-    <div class="plus">＋</div>
-    <div><h3>مشروع جديد</h3><p>أنشئ فيديو إعلاني لمنتجك في دقيقة</p></div>
+<!-- ================= الرئيسية ================= -->
+<section class="screen on" id="home">
+  <div class="banner"><div class="snow"></div><div class="hill"></div>
+    <div class="art">🛍️</div><div class="art2">✨</div>
+    <button class="crown" onclick="go('me')">👑</button>
+    <h1>THBIG<br>AI Studio</h1>
+    <button class="arrow" onclick="go('tpl')">↗</button>
   </div>
-  <h2>ماذا تريد أن تنشئ؟</h2>
-  <div class="grid">
-    <div class="tile" onclick="openVideo('marketing')"><div class="ic">🎬</div><h4>فيديو تسويقي</h4><p>منتج + سعر + عرض</p></div>
-    <div class="tile" onclick="openVideo('img2vid')"><div class="ic">🖼️</div><h4>صورة إلى فيديو</h4><p>حوّل صورك لفيديو متحرك</p></div>
-    <div class="tile" onclick="openVideo('txt2vid')"><div class="ic">✍️</div><h4>نص إلى فيديو</h4><p>اكتب المشاهد والذكاء يصنعها</p></div>
-    <div class="tile" onclick="go('img')"><div class="ic">🎨</div><h4>صورة إعلانية AI</h4><p>صور منتجات احترافية</p></div>
+  <div class="toprow">
+    <button class="bigbtn main" onclick="openTool('t2v')"><i>+</i>مشروع جديد</button>
+    <button class="bigbtn ad" onclick="openTool('ad')"><b>AD</b>فيديو تسويقي</button>
   </div>
-  <h2>أدوات</h2>
-  <div class="row">
-    <div class="chip" onclick="go('copy')">📝 نصوص إعلانية</div>
-    <div class="chip" onclick="go('img')">🖌️ بوستر بنص وسعر</div>
-    <div class="chip" onclick="go('templates')">📐 القوالب</div>
-    <div class="chip" onclick="go('profile')">🏷️ هوية المتجر</div>
+  <div class="three">
+    <button class="feat" onclick="openTool('i2v')"><span class="tag">Omni</span><span class="ic">🏞️</span>صورة إلى فيديو</button>
+    <button class="feat" onclick="openTool('t2v')"><span class="tag">Veo3</span><span class="ic">🅃</span>النص إلى فيديو</button>
+    <button class="feat" onclick="openTool('clip')"><span class="ic">🎞️</span>إنشاء مقطع الفيديو</button>
   </div>
+  <div class="toolsWrap">
+    <div class="toolsPages" id="toolsPages" onscroll="toolDots()">
+      <div class="tpage">
+        <button class="tool" onclick="openTool('cut')"><span class="ic">🎬</span>القطع التلقائي بـ AI</button>
+        <button class="tool" onclick="openTool('hd')"><span class="ic">🆑</span>الدقة Ultra HD بالذكاء الاصطناعي</button>
+        <button class="tool" onclick="openTool('simple')"><span class="ic">✂️</span>تعديل بسيط</button>
+        <button class="tool" onclick="openTool('erase')"><span class="ic">🧽</span>أداة إزالة بالذكاء الاصطناعي</button>
+        <button class="tool" onclick="openTool('cc')"><span class="ic">💬</span>التسميات التوضيحية بالذكاء</button>
+      </div>
+      <div class="tpage">
+        <button class="tool" onclick="openTool('bg')"><span class="ic">🖼️</span>إزالة الخلفية</button>
+        <button class="tool" onclick="openTool('t2i')"><span class="ic">🎨</span>صورة إعلانية</button>
+        <button class="tool" onclick="openTool('edit')"><span class="ic">🪄</span>تعديل الصورة بالذكاء</button>
+        <button class="tool" onclick="openTool('tts')"><span class="ic">🎙️</span>تعليق صوتي</button>
+        <button class="tool" onclick="openTool('caption')"><span class="ic">✍️</span>نص إعلاني</button>
+      </div>
+    </div>
+    <div class="dots" id="dots"><i class="on"></i><i></i></div>
+  </div>
+  <div class="tabs">
+    <button class="on" onclick="tab(this,'fun')">ترفيه</button>
+    <button onclick="tab(this,'mk')">التسويق</button>
+  </div>
+  <div class="cards" id="cards"></div>
+  <div class="sec"><span>✦</span> اختيارات الذكاء الاصطناعي</div>
+  <div class="hs picks" id="picks"></div>
+  <div class="sec">أعمالي الأخيرة</div>
+  <div class="wrap"><div class="drafts" id="recent"></div></div>
 </section>
 
-<!-- IMAGE GEN -->
-<section class="view" id="v-img">
-  <header><div class="logo">🎨 صورة إعلانية</div><button class="back" onclick="go('home')">رجوع</button></header>
-  <label>صف المنتج أو الصورة</label>
-  <textarea id="ig-prompt" placeholder="مثال: زيت أرگان في قارورة زجاجية على خلفية رخامية"></textarea>
-  <div class="hint">يمكنك الكتابة بالعربية أو الفرنسية أو الإنجليزية (الإنجليزية تعطي نتائج أدق).</div>
-  <label>النمط</label>
-  <select id="ig-style">
-    <option value="studio">تصوير منتج استوديو</option>
-    <option value="luxury">إعلان فاخر</option>
-    <option value="nature">طبيعي مغربي</option>
-    <option value="minimal">بسيط (مينيمال)</option>
-    <option value="lifestyle">صورة حياة يومية</option>
-  </select>
-  <label>المقاس</label>
-  <div class="seg" id="ig-ratio"></div>
-  <div class="two">
-    <div><label>عنوان على الصورة (اختياري)</label><input id="ig-head" placeholder="عرض خاص"></div>
-    <div><label>السعر (اختياري)</label><input id="ig-price" placeholder="199 درهم"></div>
+<!-- ================= شاشة الأداة ================= -->
+<section class="screen" id="toolScr">
+  <div class="head"><button class="back" onclick="go('home')">→</button><h2 id="tTitle"></h2></div>
+  <div class="panel" id="form"></div>
+  <button class="gen" id="runBtn" onclick="runTool()">✨ إنشاء الآن</button>
+  <div class="prog" id="prog"><div></div></div>
+  <div class="status" id="status"></div>
+  <div class="result" id="result"></div>
+</section>
+
+<section class="screen" id="tpl">
+  <div class="head"><button class="back" onclick="go('home')">→</button><h2>القوالب</h2></div>
+  <div class="wrap"><div class="drafts" id="tplAll"></div></div>
+</section>
+
+<section class="screen" id="drafts">
+  <div class="head"><h2>المسودات</h2></div>
+  <div class="wrap"><div class="drafts" id="allDrafts"></div>
+  <p class="note" style="margin-top:12px">روابط ملفات fal تبقى صالحة مدة محدودة، لذلك حمّل ما يعجبك إلى هاتفك.</p></div>
+</section>
+
+<section class="screen" id="me">
+  <div class="head"><h2>خاص بي</h2></div>
+  <div class="panel">
+    <b>🔑 مفتاح fal.ai</b>
+    <p class="note">من موقع fal.ai ← API Keys أنشئ مفتاحاً والصقه هنا. يُحفظ على هذا الجهاز فقط.</p>
+    <input type="password" id="key" placeholder="fal key ..." style="margin-top:8px" dir="ltr">
+    <div class="row"><button class="pri" onclick="saveKey()">حفظ</button><button onclick="toggleKey()">إظهار</button></div>
   </div>
-  <label>عدد الصور</label>
-  <div class="seg" id="ig-count"></div>
-  <button class="btn" id="ig-go" onclick="genImages()">✨ أنشئ الصور</button>
-  <div class="status" id="ig-status"></div>
-  <div class="res" id="ig-res"></div>
-</section>
-
-<!-- VIDEO -->
-<section class="view" id="v-video">
-  <header><div class="logo" id="vd-title">🎬 فيديو</div><button class="back" onclick="go('home')">رجوع</button></header>
-  <div id="vd-mk">
-    <label>اسم المنتج</label><input id="vd-name" placeholder="زيت الأرگان الأصلي">
-    <label>الميزة أو العرض</label><input id="vd-offer" placeholder="100% طبيعي – توصيل مجاني">
-    <label>السعر</label><input id="vd-price" placeholder="149 درهم">
+  <div class="panel">
+    <b>⚙️ النماذج المستعملة</b>
+    <p class="note">يمكن تغيير أي نموذج بنسخ رقمه (Endpoint ID) من fal.ai/models.</p>
+    <div id="models"></div>
+    <div class="row"><button class="pri" onclick="saveModels()">حفظ النماذج</button><button onclick="resetModels()">استرجاع الأصل</button></div>
   </div>
-  <div id="vd-txt">
-    <label>المشاهد: سطر لكل مشهد</label>
-    <textarea id="vd-lines" placeholder="قارورة زيت أرگان على طاولة خشبية&#10;امرأة تضع الزيت على شعرها&#10;شجرة أرگان في الصحراء المغربية"></textarea>
-    <div class="hint">الذكاء الاصطناعي يصنع صورة لكل مشهد ثم يحولها إلى فيديو متحرك.</div>
-    <label>نمط الصور</label>
-    <select id="vd-style">
-      <option value="studio">تصوير منتج استوديو</option><option value="luxury">إعلان فاخر</option>
-      <option value="nature">طبيعي مغربي</option><option value="lifestyle">حياة يومية</option><option value="cinematic">سينمائي</option>
-    </select>
-  </div>
-  <div id="vd-up">
-    <label id="vd-up-lbl">الصور (حتى 8)</label>
-    <input type="file" id="vd-file" accept="image/*" multiple onchange="addFiles(this.files)">
-    <div class="thumbs" id="vd-thumbs"></div>
-    <div class="hint" id="vd-up-hint">اكتب تحت كل صورة نصاً يظهر عليها (اختياري).</div>
-  </div>
-  <label>المقاس</label><div class="seg" id="vd-ratio"></div>
-  <label>مدة كل مشهد</label><div class="seg" id="vd-dur"></div>
-  <label>الحركة</label><div class="seg" id="vd-fx"></div>
-  <button class="btn" id="vd-go" onclick="makeVideo()">🎬 أنشئ الفيديو</button>
-  <button class="btn sec" onclick="saveDraft()">💾 حفظ في المسودات</button>
-  <div class="status" id="vd-status"></div>
-  <canvas id="cv" style="display:none"></canvas>
-  <div id="vd-out"></div>
+  <div class="panel note">💰 كل عملية بالذكاء الاصطناعي تُخصم من رصيدك في fal.ai. أدوات «إنشاء مقطع الفيديو» و«القطع التلقائي» و«تعديل بسيط» و«نص إعلاني» تعمل داخل الهاتف مجاناً.<br>🔒 التطبيق لاستعمالك الشخصي، لا تنشره للعموم ومفتاحك بداخله.</div>
 </section>
 
-<!-- COPY -->
-<section class="view" id="v-copy">
-  <header><div class="logo">📝 نصوص إعلانية</div><button class="back" onclick="go('home')">رجوع</button></header>
-  <label>اسم المنتج</label><input id="cp-name" placeholder="قفطان مغربي مطرز">
-  <label>أهم ميزة</label><input id="cp-benefit" placeholder="خياطة يدوية وثوب فاخر">
-  <div class="two">
-    <div><label>السعر</label><input id="cp-price" placeholder="890 درهم"></div>
-    <div><label>العرض</label><input id="cp-offer" placeholder="توصيل مجاني"></div>
-  </div>
-  <button class="btn" onclick="genCopy()">✨ اكتب لي الإعلانات</button>
-  <div id="cp-out"></div>
-</section>
-
-<!-- TEMPLATES -->
-<section class="view" id="v-templates">
-  <header><div class="logo">📐 القوالب</div></header>
-  <div id="tp-list"></div>
-</section>
-
-<!-- DRAFTS -->
-<section class="view" id="v-drafts">
-  <header><div class="logo">💾 المسودات</div></header>
-  <div id="dr-list"></div>
-</section>
-
-<!-- PROFILE -->
-<section class="view" id="v-profile">
-  <header><div class="logo">🏷️ هوية المتجر</div></header>
-  <div class="hint">تظهر هذه المعلومات تلقائياً في الفيديوهات والصور الإعلانية.</div>
-  <label>اسم المتجر</label><input id="pf-name">
-  <label>رقم الهاتف / واتساب</label><input id="pf-phone" dir="ltr">
-  <label>الموقع</label><input id="pf-site" dir="ltr">
-  <label>عبارة الطلب</label><input id="pf-cta">
-  <label>اللون الرئيسي</label><input id="pf-color" type="color" style="height:46px;padding:4px">
-  <label>الشعار (اختياري)</label><input type="file" accept="image/*" onchange="setLogo(this.files[0])">
-  <img id="pf-logo" class="logoPrev" style="display:none">
-  <button class="btn" onclick="saveProfile()">💾 حفظ</button>
-  <button class="btn sec" onclick="clearLogo()">إزالة الشعار</button>
-  <div class="status" id="pf-status"></div>
-</section>
-
-</div>
-
-<nav><div>
-  <button data-t="home" class="on" onclick="go('home')"><span>🏠</span>الرئيسية</button>
-  <button data-t="templates" onclick="go('templates')"><span>📐</span>القوالب</button>
-  <button data-t="drafts" onclick="go('drafts')"><span>💾</span>المسودات</button>
-  <button data-t="profile" onclick="go('profile')"><span>👤</span>حسابي</button>
-</div></nav>
+<nav>
+  <button onclick="go('tpl')" data-s="tpl"><i>▶️</i>القوالب</button>
+  <button class="on" onclick="go('home')" data-s="home"><i>🏠</i>الصفحة الرئيسية</button>
+  <button onclick="go('drafts')" data-s="drafts"><i>🗂️</i><span class="dot" id="ndot"></span>المسودات</button>
+  <button onclick="go('me')" data-s="me"><i>👤</i>خاص بي</button>
+</nav>
+<div class="grab" id="grab"><button class="x" onclick="event.stopPropagation();this.parentNode.remove()">✕</button><button onclick="gift()"><span class="box">🎁</span><b>GRAB</b></button></div>
+<button class="up" id="upBtn" onclick="scrollTo({top:0,behavior:'smooth'})">︽</button>
+<div class="modal" id="modal" onclick="if(event.target===this)this.style.display='none'"><div class="in" id="modalIn"></div></div>
+<div class="toast" id="toast"></div>
 
 <script>
+/* ================= الإعدادات ================= */
+const DEFAULT_MODELS={
+  t2v_seed:'bytedance/seedance-2.0/fast/text-to-video',
+  t2v_veo:'fal-ai/veo3.1',
+  t2v_kling:'fal-ai/kling-video/v3/pro/text-to-video',
+  i2v_seed:'bytedance/seedance-2.0/fast/image-to-video',
+  i2v_kling:'fal-ai/kling-video/v3/pro/image-to-video',
+  ref2v:'bytedance/seedance-2.0/reference-to-video',
+  motion:'fal-ai/kling-video/v3/pro/motion-control',
+  t2i:'fal-ai/flux/schnell',
+  edit:'fal-ai/nano-banana/edit',
+  bg:'fal-ai/birefnet',
+  up_img:'fal-ai/esrgan',
+  up_vid:'fal-ai/bytedance-upscaler/upscale/video',
+  stt:'fal-ai/wizper',
+  tts:'fal-ai/minimax/speech-2.8-hd'
+};
+const MODEL_NAMES={t2v_seed:'النص إلى فيديو (Seedance)',t2v_veo:'النص إلى فيديو (Veo3)',t2v_kling:'النص إلى فيديو (Kling)',i2v_seed:'صورة إلى فيديو (Seedance)',i2v_kling:'صورة إلى فيديو (Kling)',ref2v:'تعاون متعدد الأشخاص',motion:'التحكم بالحركة',t2i:'صورة إعلانية',edit:'تعديل/إزالة/تحويل الشخصية',bg:'إزالة الخلفية',up_img:'Ultra HD للصور',up_vid:'Ultra HD للفيديو',stt:'التسميات التوضيحية (تحويل الكلام لنص)',tts:'تعليق صوتي'};
 const $=id=>document.getElementById(id);
-const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+const LS={get:(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const M=()=>Object.assign({},DEFAULT_MODELS,LS.get('models',{}));
+function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',2400)}
+const RATIO=['ratio','المقاس',[['9:16','ستوري / ريلز 9:16'],['1:1','منشور 1:1'],['16:9','عرضي 16:9']]];
+const DUR=['dur','مدة الفيديو',[['5','5 ثوانٍ'],['10','10 ثوانٍ']]];
 
-/* ---------- profile ---------- */
-const defProfile={name:'THBIG STORE',phone:'+212671323730',site:'thbigprojects.com',cta:'اطلب الآن',color:'#e0b04a',logo:''};
-let P=Object.assign({},defProfile,LS.get('tai_profile',{}));
-let logoImg=null;
-function loadLogo(){logoImg=null;if(P.logo){const i=new Image();i.onload=()=>logoImg=i;i.src=P.logo}}
-function fillProfile(){$('pf-name').value=P.name;$('pf-phone').value=P.phone;$('pf-site').value=P.site;$('pf-cta').value=P.cta;$('pf-color').value=P.color;
-  const l=$('pf-logo');if(P.logo){l.src=P.logo;l.style.display='block'}else l.style.display='none'}
-function saveProfile(){P.name=$('pf-name').value.trim();P.phone=$('pf-phone').value.trim();P.site=$('pf-site').value.trim();P.cta=$('pf-cta').value.trim()||'اطلب الآن';P.color=$('pf-color').value;
-  $('pf-status').textContent=LS.set('tai_profile',P)?'✅ تم الحفظ':'⚠️ تعذر الحفظ (الشعار كبير جداً)';loadLogo()}
-async function setLogo(f){if(!f)return;P.logo=await shrink(f,400,'image/png');fillProfile();saveProfile()}
-function clearLogo(){P.logo='';fillProfile();saveProfile()}
+/* ================= تعريف الأدوات ================= */
+const TOOLS={
+ t2v:{t:'النص إلى فيديو',f:[['chips',['engine','المحرك',[['seed','Seedance'],['veo','Veo3'],['kling','Kling']]]],['text','prompt','صف الفيديو الذي تريده','مثال: زجاجة زيت أركان على طاولة خشبية، إضاءة دافئة، الكاميرا تدور ببطء',1],['chips',RATIO],['chips',DUR]],
+   run:async v=>{need(v.prompt,'اكتب وصفاً');const e=v.engine,inp={prompt:v.prompt,aspect_ratio:v.ratio};if(e!=='veo')inp.duration=v.dur;return api(M()['t2v_'+e],inp,'video')}},
+ i2v:{t:'صورة إلى فيديو',f:[['chips',['engine','المحرك',[['seed','Seedance'],['kling','Kling']]]],['img','img','صورة المنتج'],['text','prompt','كيف تريد أن تتحرك الصورة؟','مثال: الكاميرا تقترب ببطء، أوراق الورد تتساقط حول المنتج',1],['chips',DUR]],
+   run:async v=>{needImg(v.img);return api(M()['i2v_'+v.engine],{prompt:v.prompt||'Smooth cinematic product commercial, gentle camera movement',image_url:await v.img.data(),duration:v.dur},'video')}},
+ ad:{t:'فيديو تسويقي',f:[['img','img','صورة المنتج'],['text','prompt','اسم المنتج والعرض','مثال: زيت أركان أصلي، تخفيض 30%، توصيل مجاني لكل المغرب',1],['chips',['style','الأسلوب',[['lux','فاخر'],['energy','حماسي'],['natural','طبيعي']]]],['chips',DUR]],
+   run:async v=>{needImg(v.img);const st={lux:'luxury premium mood, elegant slow motion, golden light',energy:'energetic dynamic camera moves, vibrant colors, fast paced',natural:'natural warm sunlight, Moroccan rustic setting, calm and authentic'}[v.style];
+     return api(M().i2v_seed,{prompt:`Professional social media video advertisement for this product. ${v.prompt}. ${st}. Cinematic product shots, commercial quality.`,image_url:await v.img.data(),duration:v.dur},'video')}},
+ clip:{t:'إنشاء مقطع الفيديو',local:1,f:[['imgs','imgs','اختر الصور (من 2 إلى 15)'],['text','title','نص يظهر على الفيديو (اختياري)','مثال: عرض خاص -30%'],['chips',RATIO],['chips',['per','مدة كل صورة',[['2','ثانيتان'],['3','3 ثوانٍ'],['4','4 ثوانٍ']]]],['audio','music','موسيقى (اختياري)']],
+   run:async v=>{if(!v.imgs||v.imgs.length<1)throw Error('اختر صوراً أولاً');return slideshow(await Promise.all(v.imgs.map(f=>loadImg(f.url))),{ratio:v.ratio,per:+v.per,title:v.title,music:v.music})}},
+ cut:{t:'القطع التلقائي بـ AI',local:1,f:[['video','vid','اختر الفيديو الطويل'],['chips',['len','طول كل مقطع',[['15','15 ثانية'],['30','30 ثانية'],['60','دقيقة']]]],['chips',['max','عدد المقاطع',[['3','3'],['5','5'],['10','10']]]]],
+   run:async v=>{needVid(v.vid);const d=await vidDur(v.vid.url),len=+v.len,out=[];const n=Math.min(+v.max,Math.ceil(d/len));
+     for(let i=0;i<n;i++){setStatus(`جاري قطع المقطع ${i+1} من ${n}... (اترك الشاشة مفتوحة)`);out.push(await recordVideo(v.vid.url,i*len,Math.min(d,(i+1)*len)))}
+     return out.map((b,i)=>({type:'video',blob:b,title:'مقطع '+(i+1)}))}},
+ hd:{t:'الدقة Ultra HD بالذكاء الاصطناعي',f:[['media','m','اختر صورة أو فيديو']],
+   run:async v=>{if(!v.m)throw Error('اختر ملفاً أولاً');return v.m.kind==='video'?api(M().up_vid,{video_url:await v.m.data()},'video'):api(M().up_img,{image_url:await v.m.data()},'image')}},
+ simple:{t:'تعديل بسيط',local:1,f:[['media','m','اختر صورة أو فيديو'],['text','txt','أضف نصاً (اختياري)','مثال: 149 درهم فقط'],['chips',['pos','مكان النص',[['top','أعلى'],['mid','وسط'],['bot','أسفل']]]],['chips',['col','لون النص',[['#ffffff','أبيض'],['#c6ff1a','أخضر'],['#ffd23f','ذهبي'],['#ff4d5e','أحمر']]]],['chips',['flt','فلتر',[['none','بدون'],['brightness(1.15) contrast(1.1)','إضاءة'],['saturate(1.6)','ألوان قوية'],['sepia(.35) saturate(1.3)','دافئ'],['grayscale(1)','أبيض وأسود']]]],['range','trim','قص الفيديو (ثوانٍ): من - إلى']],
+   run:async v=>{if(!v.m)throw Error('اختر ملفاً أولاً');const o={txt:v.txt,pos:v.pos,col:v.col,flt:v.flt};
+     if(v.m.kind==='image'){const im=await loadImg(v.m.url);return{type:'image',blob:await editImage(im,o)}}
+     const d=await vidDur(v.m.url);const s=Math.max(0,+v.trim_a||0),e=Math.min(d,+v.trim_b||d);if(e<=s)throw Error('وقت القص غير صحيح');
+     return{type:'video',blob:await recordVideo(v.m.url,s,e,o)}}},
+ erase:{t:'أداة إزالة بالذكاء الاصطناعي',f:[['img','img','الصورة'],['text','what','ماذا تريد أن تزيل؟','مثال: الشخص في الخلف، الكتابة، الأسلاك']],
+   run:async v=>{needImg(v.img);need(v.what,'اكتب ما تريد إزالته');return api(M().edit,{prompt:`Remove ${v.what} from the image completely and fill the area naturally so it looks untouched. Keep everything else exactly the same.`,image_urls:[await v.img.data()]},'image')}},
+ cc:{t:'التسميات التوضيحية بالذكاء',f:[['video','vid','اختر الفيديو (أقل من 25 ميغا)'],['chips',['lang','لغة الكلام',[['ar','العربية/الدارجة'],['fr','Français'],['en','English']]]],['chips',['col','لون الكتابة',[['#ffffff','أبيض'],['#ffd23f','أصفر'],['#c6ff1a','أخضر']]]]],
+   run:async v=>{needVid(v.vid);setStatus('جاري تحويل الكلام إلى نص...');
+     const r=await falRun(M().stt,{audio_url:await v.vid.data(),task:'transcribe',language:v.lang,chunk_level:'segment'});
+     const segs=(r.chunks||[]).map(c=>({s:c.timestamp[0],e:c.timestamp[1]??c.timestamp[0]+3,t:c.text.trim()}));
+     if(!segs.length)throw Error('لم يتم العثور على كلام في الفيديو');
+     setStatus('جاري كتابة التسميات على الفيديو... (اترك الشاشة مفتوحة)');const d=await vidDur(v.vid.url);
+     const b=await recordVideo(v.vid.url,0,d,{subs:segs,col:v.col});
+     return[{type:'video',blob:b,title:'فيديو بالتسميات'},{type:'text',text:toSrt(segs),title:'ملف الترجمة SRT',file:'captions.srt'}]}},
+ bg:{t:'إزالة الخلفية',f:[['img','img','الصورة']],run:async v=>{needImg(v.img);return api(M().bg,{image_url:await v.img.data()},'image')}},
+ t2i:{t:'صورة إعلانية',f:[['text','prompt','صف الصورة','مثال: بوستر لعطر فاخر على منصة ذهبية، خلفية سوداء، مساحة فارغة للنص',1],['chips',RATIO]],
+   run:async v=>{need(v.prompt,'اكتب وصفاً');return api(M().t2i,{prompt:v.prompt,image_size:sz(v.ratio),num_images:1},'image')}},
+ edit:{t:'تعديل الصورة بالذكاء',f:[['img','img','الصورة'],['text','prompt','ماذا تريد أن تغيّر؟','مثال: ضع المنتج على رخام أبيض مع ورود وإضاءة ناعمة',1]],
+   run:async v=>{needImg(v.img);need(v.prompt,'اكتب التعديل');return api(M().edit,{prompt:v.prompt,image_urls:[await v.img.data()]},'image')}},
+ tts:{t:'تعليق صوتي',f:[['text','txt','النص الذي سيُقرأ','مثال: اكتشفوا زيت الأركان الأصلي من تعاونيات المغرب، اطلبوه الآن والتوصيل مجاني!',1]],
+   run:async v=>{need(v.txt,'اكتب النص');return api(M().tts,{text:v.txt},'audio')}},
+ caption:{t:'نص إعلاني',local:1,f:[['text','name','اسم المنتج','زيت الأركان الأصلي'],['text','price','السعر (درهم)','149'],['text','old','السعر قبل التخفيض','199'],['text','feat','ميزة أساسية','طبيعي 100% من تعاونية مغربية'],['chips',['lang','اللغة',[['dr','الدارجة'],['ar','العربية'],['fr','Français']]]]],
+   run:async v=>({type:'text',text:makeCaption(v),title:'النص الإعلاني'})},
+ /* ترفيه */
+ story:{t:'قصة بالذكاء الاصطناعي',f:[['text','idea','فكرة القصة','مثال: ثعلب صغير يكتشف كنزاً من الكريستال في غابة سحرية',1],['chips',['n','عدد المشاهد',[['3','3'],['4','4'],['5','5']]]],['chips',['style','الأسلوب',[['3d cartoon, Pixar style','كرتون 3D'],['cinematic realistic','سينمائي'],['anime','أنمي'],['watercolor illustration','رسم مائي']]]],['chips',RATIO],['audio','music','موسيقى (اختياري)']],
+   run:async v=>{need(v.idea,'اكتب الفكرة');const n=+v.n;setStatus(`جاري رسم ${n} مشاهد...`);
+     const urls=await Promise.all(Array.from({length:n},(_,i)=>falRun(M().t2i,{prompt:`${v.idea}. Scene ${i+1} of ${n} of a short story: ${['the beginning','the discovery','the challenge','the climax','the happy ending'][Math.round(i*4/(n-1))]}. ${v.style}, same characters, consistent style, highly detailed`,image_size:sz(v.ratio),num_images:1}).then(findUrl)));
+     setStatus('جاري تركيب الفيديو...');return slideshow(await Promise.all(urls.map(loadImg)),{ratio:v.ratio,per:3,title:v.idea.slice(0,40),music:v.music})}},
+ motion:{t:'التحكم بالحركة',f:[['img','img','صورة الشخص'],['video','vid','فيديو الحركة المرجعي (رقصة مثلاً، أقل من 25 ميغا)'],['text','prompt','وصف إضافي (اختياري)','']],
+   run:async v=>{needImg(v.img);needVid(v.vid);return api(M().motion,{image_url:await v.img.data(),video_url:await v.vid.data(),prompt:v.prompt||undefined},'video')}},
+ persona:{t:'تحويل الشخصية',f:[['img','img','صورة الشخص'],['chips',['style','حوّلها إلى',[['a futuristic silver robot','روبوت'],['a 3D Pixar cartoon character','كرتون 3D'],['an anime character','أنمي'],['a superhero with a cape','بطل خارق'],['a traditional Moroccan character wearing a djellaba in an old medina','شخصية مغربية تقليدية']]]],['text','extra','تفاصيل إضافية (اختياري)','']],
+   run:async v=>{needImg(v.img);return api(M().edit,{prompt:`Transform the person in this photo into ${v.style}, keeping the same face features, pose and composition. ${v.extra||''}`,image_urls:[await v.img.data()]},'image')}},
+ multi:{t:'تعاون متعدد الأشخاص',f:[['imgs','imgs','صور الأشخاص (2 إلى 4)'],['text','prompt','ماذا يفعلون معاً؟','مثال: يلتقطان صورة سيلفي ويضحكان في ساحة جامع الفنا',1],['chips',RATIO],['chips',DUR]],
+   run:async v=>{if(!v.imgs||v.imgs.length<2)throw Error('اختر صورتين على الأقل');need(v.prompt,'اكتب الوصف');
+     return api(M().ref2v,{prompt:v.prompt,image_urls:await Promise.all(v.imgs.slice(0,4).map(f=>f.data())),aspect_ratio:v.ratio,duration:v.dur},'video')}}
+};
 
-/* ---------- navigation ---------- */
-function go(v){document.querySelectorAll('.view').forEach(s=>s.classList.remove('on'));$('v-'+v).classList.add('on');
-  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===v));
-  if(v==='drafts')renderDrafts();if(v==='profile')fillProfile();scrollTo(0,0)}
+/* البطاقات والقوالب */
+const FUN=[
+ {n:'قصة بالذكاء الاصطناعي',em:'🦊',bg:'linear-gradient(135deg,#7fa7c9,#3d5f80)',tool:'story'},
+ {n:'التحكم بالحركة',em:'🕺',bg:'linear-gradient(135deg,#a9d29c,#5d9a62)',tool:'motion'},
+ {n:'تحويل الشخصية',em:'🤖',bg:'linear-gradient(135deg,#5d8f94,#2a4e55)',tool:'persona'},
+ {n:'تعاون متعدد الأشخاص',em:'👫',bg:'linear-gradient(135deg,#c9a690,#7d5a49)',tool:'multi'}
+];
+const MK=[
+ {n:'عرض منتج 360°',em:'🔄',bg:'linear-gradient(135deg,#3a6b8f,#1d3448)',tool:'i2v',p:'Professional product commercial, the camera slowly orbits 360 degrees around the product, studio lighting, clean background, cinematic'},
+ {n:'تخفيضات وعروض',em:'🏷️',bg:'linear-gradient(135deg,#b3243b,#5c0f1c)',tool:'i2v',p:'Exciting sale advertisement, the product in the center, red and gold confetti falling, dynamic zoom in, energetic'},
+ {n:'منتج طبيعي مغربي',em:'🌿',bg:'linear-gradient(135deg,#4f7a3a,#223a18)',tool:'i2v',p:'Natural Moroccan product on a rustic wooden table with argan nuts and herbs, zellige background, warm sunlight, slow push in'},
+ {n:'القفطان المغربي',em:'👗',bg:'linear-gradient(135deg,#8a5a2b,#3b2410)',tool:'t2v',p:'Elegant model wearing a luxurious embroidered Moroccan caftan walking in a riad courtyard with fountains, golden hour, fashion commercial, slow motion'},
+ {n:'عطور وتجميل',em:'💄',bg:'linear-gradient(135deg,#a0457a,#4a1b38)',tool:'i2v',p:'Luxury beauty commercial, soft pink light, water splashes and flower petals around the product, macro shots, premium'},
+ {n:'بوستر إعلاني',em:'🖼️',bg:'linear-gradient(135deg,#5a4fd6,#23206b)',tool:'t2i',p:'Premium advertising poster of a product on a podium, soft studio lighting, gradient background, empty space for text'},
+ {n:'رمضان كريم',em:'🌙',bg:'linear-gradient(135deg,#1f4f63,#0d2230)',tool:'i2v',p:'Ramadan advertisement, the product surrounded by lanterns, dates and crescent moon decorations, warm glowing lights'},
+ {n:'الجمعة السوداء',em:'🖤',bg:'linear-gradient(135deg,#333,#000)',tool:'t2i',p:'Black Friday sale poster, black and gold luxury style, the product on a glossy black podium, dramatic lighting, empty space for text'}
+];
+const PICKS=[
+ {n:'منتج يطير بين الغيوم',em:'☁️',bg:'linear-gradient(180deg,#6aa8ff,#d9ecff)',p:'The product floats and slowly rotates among soft clouds in a bright blue sky, sun rays, dreamy commercial'},
+ {n:'انفجار ألوان',em:'🎨',bg:'linear-gradient(180deg,#ff3d77,#ffb13b)',p:'Explosion of colorful powder and paint splashes around the product in slow motion, vibrant, high energy commercial'},
+ {n:'الصحراء المغربية',em:'🐪',bg:'linear-gradient(180deg,#f4a259,#8c4a1c)',p:'The product standing on golden sand dunes of the Moroccan Sahara at sunset, wind blowing sand, cinematic wide to close shot'},
+ {n:'مطر ذهبي',em:'✨',bg:'linear-gradient(180deg,#3a2a00,#d4a017)',p:'Golden glitter rain falling slowly on the product, black background, luxury premium advertisement'},
+ {n:'تحت الماء',em:'🫧',bg:'linear-gradient(180deg,#0b6e8f,#04283a)',p:'The product sinks slowly into clear turquoise water with bubbles and light rays, refreshing commercial'},
+ {n:'سانتا يقدّم المنتج',em:'🎅',bg:'linear-gradient(180deg,#b81d24,#1d5c2f)',p:'Festive Christmas scene, Santa Claus hands the product as a gift next to a decorated tree, snow falling, warm lights'}
+];
+let curTool=null,vals={},curTab='fun';
 
-/* ---------- segmented controls ---------- */
-function seg(id,opts,def){const el=$(id);el.innerHTML='';el.value=def;
-  opts.forEach(([v,t])=>{const b=document.createElement('button');b.textContent=t;b.className=v==def?'on':'';
-    b.onclick=()=>{el.value=v;[...el.children].forEach(c=>c.classList.remove('on'));b.classList.add('on')};el.appendChild(b)})}
-const RATIOS=[['9:16','ستوري 9:16'],['1:1','مربع 1:1'],['4:5','منشور 4:5'],['16:9','عريض 16:9']];
-const DIMS={'9:16':[720,1280],'1:1':[1080,1080],'4:5':[864,1080],'16:9':[1280,720]};
-seg('ig-ratio',RATIOS,'1:1');seg('ig-count',[[1,'1'],[2,'2'],[4,'4']],2);
-seg('vd-ratio',RATIOS,'9:16');seg('vd-dur',[[2,'2 ث'],[3,'3 ث'],[4,'4 ث'],[5,'5 ث']],3);
-seg('vd-fx',[['zoom','تكبير'],['pan','تحريك'],['mix','متنوع']],'mix');
+/* ================= الواجهة ================= */
+function go(s){document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('on',x.id===s));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.s===s));
+  if(s==='drafts'){renderDrafts();$('ndot').style.display='none'}if(s==='me')renderMe();if(s==='home')renderRecent();if(s==='tpl')renderTplAll();scrollTo(0,0)}
+function card(t,i,g){return `<button class="tpl" style="background:${t.bg}" onclick="useCard('${g}',${i})">${t.n}<span class="em">${t.em}</span><span class="go">‹</span></button>`}
+function renderCards(){$('cards').innerHTML=(curTab==='fun'?FUN:MK).map((t,i)=>card(t,i,curTab)).join('')}
+function tab(b,g){document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');curTab=g;renderCards()}
+function useCard(g,i){const t=(g==='fun'?FUN:g==='mk'?MK:PICKS)[i];openTool(t.tool||'i2v');if(t.p){const p=document.querySelector('#form [data-k=prompt]');if(p)p.value=t.p}$('tTitle').textContent=t.n}
+function renderPicks(){$('picks').innerHTML=PICKS.map((t,i)=>`<button class="pk" style="background:${t.bg}" onclick="useCard('pk',${i})"><span class="em">${t.em}</span><span>${t.n}</span></button>`).join('')}
+function renderTplAll(){$('tplAll').innerHTML=[...FUN.map((t,i)=>card(t,i,'fun')),...MK.map((t,i)=>card(t,i,'mk')),...PICKS.map((t,i)=>card(t,i,'pk'))].join('')}
+function toolDots(){const p=$('toolsPages'),i=Math.round(Math.abs(p.scrollLeft)/p.clientWidth);$('dots').querySelectorAll('i').forEach((d,j)=>d.classList.toggle('on',i===j))}
+addEventListener('scroll',()=>{$('upBtn').style.display=scrollY>600&&$('home').classList.contains('on')?'block':'none'});
+function gift(){const t=MK[Math.floor(Math.random()*MK.length)];
+  $('modalIn').innerHTML=`<div class="big">🎁</div><h3 style="margin:8px 0">فكرة إعلان اليوم</h3><p class="note">جرّب قالب «${t.n}» على منتجك الآن</p><div class="row"><button class="pri" onclick="$('modal').style.display='none';useCard('mk',${MK.indexOf(t)})">جرّب الآن</button><button onclick="$('modal').style.display='none'">لاحقاً</button></div>`;$('modal').style.display='flex'}
 
-/* ---------- AI images (Pollinations, free, no key) ---------- */
-const STYLES={studio:'professional product photography, studio lighting, clean background, sharp focus, high detail',
-  luxury:'luxury advertising photo, elegant, gold accents, dramatic lighting, premium',
-  nature:'natural moroccan style, warm sunlight, earthy tones, artisanal, authentic',
-  minimal:'minimalist product shot, soft pastel background, soft shadows, modern',
-  lifestyle:'lifestyle advertising photo, real people, bright natural light, candid',
-  cinematic:'cinematic shot, film lighting, shallow depth of field, rich colors'};
-function aiURL(prompt,style,w,h,seed){const p=prompt+', '+(STYLES[style]||'')+', no text, no watermark';
-  return 'https://image.pollinations.ai/prompt/'+encodeURIComponent(p)+'?width='+w+'&height='+h+'&nologo=true&seed='+seed}
-function loadImg(src){return new Promise((res,rej)=>{const i=new Image();i.crossOrigin='anonymous';
-  const t=setTimeout(()=>rej(new Error('timeout')),90000);
-  i.onload=()=>{clearTimeout(t);res(i)};i.onerror=()=>{clearTimeout(t);rej(new Error('load'))};i.src=src})}
-async function loadRetry(src,n=2){for(let k=0;k<=n;k++){try{return await loadImg(src+(k?'&r='+k:''))}catch(e){if(k==n)throw e}}}
+/* ================= النموذج ================= */
+function openTool(id){curTool=id;vals={};const T=TOOLS[id];$('tTitle').textContent=T.t;
+  $('form').innerHTML=T.f.map(([type,a,b,c,area])=>{
+   if(type==='chips'){const[k,l,opts]=a;vals[k]=opts[0][0];return `<label class="l">${l}</label><div class="chips" data-chips="${k}">${opts.map((o,i)=>`<button class="chip${i?'':' on'}" data-v="${o[0]}">${o[1]}</button>`).join('')}</div>`}
+   if(type==='text')return `<label class="l">${b}</label>`+(area?`<textarea data-k="${a}" placeholder="${c}"></textarea>`:`<input type="text" data-k="${a}" placeholder="${c}">`);
+   if(type==='range')return `<label class="l">${b}</label><div class="grid2"><input type="number" data-k="${a}_a" placeholder="من: 0"><input type="number" data-k="${a}_b" placeholder="إلى: النهاية"></div>`;
+   const acc={img:'image/*',imgs:'image/*',video:'video/*',media:'image/*,video/*',audio:'audio/*'}[type];
+   return `<label class="l">${b}</label><div class="drop"><span id="dz_${a}">${type==='audio'?'🎵 اختر ملف موسيقى':'📷 اضغط للاختيار من الهاتف'}</span><input type="file" accept="${acc}" ${type==='imgs'?'multiple':''} onchange="pick(this,'${type}','${a}')"></div>`}).join('');
+  $('form').querySelectorAll('[data-chips]').forEach(c=>c.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;c.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');vals[c.dataset.chips]=b.dataset.v});
+  $('runBtn').textContent=T.local?'⚡ ابدأ':'✨ إنشاء الآن';$('result').innerHTML='';setStatus('');go('toolScr')}
 
-async function genImages(){
-  const prompt=$('ig-prompt').value.trim();if(!prompt){alert('اكتب وصف الصورة أولاً');return}
-  const [w,h]=DIMS[$('ig-ratio').value];const n=+$('ig-count').value,style=$('ig-style').value;
-  const head=$('ig-head').value.trim(),price=$('ig-price').value.trim();
-  $('ig-go').disabled=true;$('ig-res').innerHTML='';$('ig-status').textContent='⏳ جاري إنشاء الصور... قد يستغرق 20–60 ثانية';
-  let done=0;
-  await Promise.all(Array.from({length:n},async(_,k)=>{
-    const seed=Math.floor(Math.random()*1e6);const url=aiURL(prompt,style,w,h,seed);
-    const box=document.createElement('div');box.className='it';box.innerHTML='<div style="aspect-ratio:'+w+'/'+h+';display:grid;place-items:center;color:#777">⏳</div>';$('ig-res').appendChild(box);
-    try{const img=await loadRetry(url);let out=url;
-      try{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(img,0,0,w,h);
-        if(head||price)drawPoster(x,w,h,head,price);out=c.toDataURL('image/jpeg',.92)}catch(e){}
-      box.innerHTML='';const im=document.createElement('img');im.src=out;box.appendChild(im);
-      const a=document.createElement('div');a.className='acts';
-      a.innerHTML='<button>⬇️ تحميل</button><button>🎬 لفيديو</button>';
-      a.children[0].onclick=()=>download(out,'thbig-ai-'+seed+'.jpg');
-      a.children[1].onclick=()=>{openVideo('img2vid',true);V.scenes.push({src:out,caption:head||''});renderThumbs()};
-      box.appendChild(a);
-    }catch(e){box.innerHTML='<div style="padding:20px;color:#f87171;font-size:13px">تعذر إنشاء الصورة، أعد المحاولة</div>'}
-    done++;$('ig-status').textContent=done<n?'⏳ تم '+done+' من '+n:'✅ جاهز'}));
-  $('ig-go').disabled=false}
+function wrapFile(f){const url=URL.createObjectURL(f),kind=f.type.startsWith('video')?'video':f.type.startsWith('audio')?'audio':'image';
+  return{file:f,url,kind,data:()=>kind==='image'?imgToData(url):fileToData(f)}}
+function pick(inp,type,k){const fs=[...inp.files];if(!fs.length)return;
+  for(const f of fs)if(f.type.startsWith('video')&&f.size>25e6&&!TOOLS[curTool].local){toast('الفيديو كبير، اختر أقل من 25 ميغا');return}
+  const w=fs.map(wrapFile);vals[k]=type==='imgs'?w:w[0];const z=$('dz_'+k);
+  if(type==='imgs')z.innerHTML=`<div class="thumbs">${w.map(x=>`<img src="${x.url}">`).join('')}</div>`;
+  else if(w[0].kind==='video')z.innerHTML=`<video src="${w[0].url}" muted playsinline controls></video>`;
+  else if(w[0].kind==='audio')z.textContent='🎵 '+fs[0].name;
+  else z.innerHTML=`<img src="${w[0].url}">`}
+function collect(){document.querySelectorAll('#form [data-k]').forEach(e=>vals[e.dataset.k]=e.value.trim());return vals}
+function need(x,m){if(!x)throw Error(m)}
+function needImg(x){if(!x)throw Error('اختر صورة أولاً')}
+function needVid(x){if(!x)throw Error('اختر فيديو أولاً')}
+function setStatus(t){$('status').textContent=t}
+const sz=r=>r==='9:16'?'portrait_16_9':r==='16:9'?'landscape_16_9':'square_hd';
 
-function drawPoster(x,w,h,head,price){
-  const g=x.createLinearGradient(0,h*.55,0,h);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.85)');x.fillStyle=g;x.fillRect(0,h*.55,w,h*.45);
-  x.direction='rtl';x.textAlign='center';const u=Math.min(w,h)/1080;
-  if(head){x.font='800 '+Math.round(78*u)+'px Cairo, sans-serif';x.fillStyle='#fff';
-    const L=wrap(x,head,w*.86);L.forEach((l,i)=>x.fillText(l,w/2,h-(price?250:150)*u-(L.length-1-i)*90*u))}
-  if(price){x.font='800 '+Math.round(64*u)+'px Cairo, sans-serif';const tw=x.measureText(price).width+60*u;
-    x.fillStyle=P.color;roundRect(x,w/2-tw/2,h-205*u,tw,95*u,24*u);x.fill();x.fillStyle='#111';x.fillText(price,w/2,h-135*u)}
-  x.font='600 '+Math.round(32*u)+'px Cairo, sans-serif';x.fillStyle='rgba(255,255,255,.9)';
-  x.fillText([P.name,P.phone].filter(Boolean).join('  •  '),w/2,h-55*u);
-  if(logoImg){const s=120*u;x.drawImage(logoImg,w-s-30*u,30*u,s,s*logoImg.height/logoImg.width)}}
+async function runTool(){const T=TOOLS[curTool];
+  if(!T.local&&!LS.get('falKey','')){toast('أدخل مفتاح fal.ai أولاً');go('me');return}
+  $('runBtn').disabled=true;$('prog').style.display='block';$('result').innerHTML='';setStatus(T.local?'جاري المعالجة...':'جاري الإرسال...');
+  try{let r=await T.run(collect());r=Array.isArray(r)?r:[r];
+    for(const x of r){x.title=x.title||$('tTitle').textContent;showOne(x);if(x.type!=='text'||curTool==='caption')await addDraft(x)}
+    setStatus('✅ تم! حُفظ في المسودات');$('ndot').style.display='block'}
+  catch(e){console.error(e);setStatus('❌ '+(e.message==='Failed to fetch'?'تعذّر الاتصال. تحقق من الإنترنت.':e.message))}
+  finally{$('runBtn').disabled=false;$('prog').style.display='none'}}
 
-/* ---------- video ---------- */
-let V={mode:'marketing',scenes:[]};
-const MODES={marketing:'🎬 فيديو تسويقي',img2vid:'🖼️ صورة إلى فيديو',txt2vid:'✍️ نص إلى فيديو'};
-function openVideo(mode,keep){if(!keep||V.mode!==mode)V={mode,scenes:keep?V.scenes:[]};V.mode=mode;
-  $('vd-title').textContent=MODES[mode];$('vd-mk').style.display=mode==='marketing'?'block':'none';
-  $('vd-txt').style.display=mode==='txt2vid'?'block':'none';$('vd-up').style.display=mode==='txt2vid'?'none':'block';
-  $('vd-up-lbl').textContent=mode==='marketing'?'صور المنتج (إن لم ترفع صوراً سيصنعها الذكاء الاصطناعي)':'الصور (حتى 8)';
-  $('vd-up-hint').style.display=mode==='img2vid'?'block':'none';
-  $('vd-out').innerHTML='';$('vd-status').textContent='';renderThumbs();go('video')}
-async function addFiles(fs){for(const f of [...fs]){if(V.scenes.length>=8)break;V.scenes.push({src:await shrink(f,1280),caption:''})}$('vd-file').value='';renderThumbs()}
-function renderThumbs(){const t=$('vd-thumbs');t.innerHTML='';V.scenes.forEach((s,i)=>{const d=document.createElement('div');d.className='th';
-  d.innerHTML='<img src="'+s.src+'"><button class="x">×</button>'+(V.mode==='img2vid'?'<input placeholder="نص">':'');
-  d.querySelector('.x').onclick=()=>{V.scenes.splice(i,1);renderThumbs()};
-  const inp=d.querySelector('input');if(inp){inp.value=s.caption||'';inp.oninput=()=>s.caption=inp.value}t.appendChild(d)})}
+function srcOf(x){return x.url||(x.blob?(x._u=x._u||URL.createObjectURL(x.blob)):'')}
+function extOf(x){return x.type==='video'?(x.blob&&x.blob.type.includes('mp4')||!x.blob?'.mp4':'.webm'):x.type==='audio'?'.mp3':'.png'}
+function showOne(x){const d=document.createElement('div');d.className='one';
+  if(x.type==='text'){d.innerHTML=`<div class="panel pre" style="margin:0"></div><div class="row"><button class="pri">نسخ</button>${x.file?'<button class="dl">تحميل</button>':''}</div>`;
+    d.querySelector('.pre').textContent=x.text;d.querySelector('.pri').onclick=()=>navigator.clipboard.writeText(x.text).then(()=>toast('تم النسخ'));
+    if(x.file)d.querySelector('.dl').onclick=()=>dl(URL.createObjectURL(new Blob([x.text],{type:'text/plain'})),x.file)}
+  else{const s=srcOf(x),m=x.type==='video'?`<video src="${s}" controls playsinline loop></video>`:x.type==='audio'?`<audio src="${s}" controls></audio>`:`<img src="${s}">`;
+    d.innerHTML=`${x.title?`<p class="note">${x.title}</p>`:''}${m}<div class="row"><button class="pri">⬇️ تحميل</button><button class="sh">📤 مشاركة</button>${x.type==='image'?'<button class="an">🎬 حرّكها</button>':''}</div>`;
+    d.querySelector('.pri').onclick=()=>dl(s,'thbig-ai'+extOf(x),!x.blob);
+    d.querySelector('.sh').onclick=()=>share(x);
+    if(x.type==='image')d.querySelector('.an').onclick=()=>animate(x)}
+  $('result').appendChild(d)}
+function dl(u,name,remote){if(remote){window.open(u,'_blank');return}const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove()}
+async function share(x){try{if(x.blob&&navigator.canShare){const f=new File([x.blob],'thbig-ai'+extOf(x),{type:x.blob.type});if(navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}
+  if(x.url&&navigator.share){await navigator.share({url:x.url});return}if(x.url){await navigator.clipboard.writeText(x.url);toast('تم نسخ الرابط')}else toast('حمّل الملف ثم شاركه')}catch(e){}}
+function animate(x){const s=srcOf(x);openTool('i2v');vals.img={url:s,kind:'image',data:()=>x.url?Promise.resolve(x.url):imgToData(s)};$('dz_img').innerHTML=`<img src="${s}">`}
 
-function shrink(file,max,type='image/jpeg'){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{
-  const k=Math.min(1,max/Math.max(i.width,i.height));const c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);
-  c.getContext('2d').drawImage(i,0,0,c.width,c.height);res(c.toDataURL(type,.86))};i.onerror=rej;i.src=r.result};r.onerror=rej;r.readAsDataURL(file)})}
+/* ================= fal.ai ================= */
+async function falRun(model,input){const h={'Authorization':'Key '+LS.get('falKey',''),'Content-Type':'application/json'};
+  const r=await fetch('https://queue.fal.run/'+model,{method:'POST',headers:h,body:JSON.stringify(input)});if(!r.ok)throw Error(await errText(r));
+  const job=await r.json(),t0=Date.now();
+  while(true){await new Promise(s=>setTimeout(s,3000));const sj=await (await fetch(job.status_url,{headers:h})).json().catch(()=>({}));
+    const sec=Math.round((Date.now()-t0)/1000);
+    if(sj.status==='IN_QUEUE')setStatus(`في الانتظار... (${sec} ث)`);else if(sj.status==='IN_PROGRESS')setStatus(`جاري الإنشاء... (${sec} ث)`);else if(sj.status==='COMPLETED')break;
+    if(sec>1200)throw Error('انتهت المهلة، حاول مرة أخرى')}
+  const res=await fetch(job.response_url,{headers:h});if(!res.ok)throw Error(await errText(res));return res.json()}
+async function api(model,input,type){const out=await falRun(model,input),url=findUrl(out);if(!url)throw Error('لم أجد الملف في النتيجة');return{type,url}}
+async function errText(r){let t='';try{const j=await r.json();t=j.detail?(typeof j.detail==='string'?j.detail:JSON.stringify(j.detail)):JSON.stringify(j)}catch(e){t=r.statusText}
+  if(r.status===401||r.status===403)return 'المفتاح غير صحيح أو الرصيد غير كافٍ ('+r.status+')';if(r.status===404)return 'النموذج غير موجود، غيّره من صفحة «خاص بي»';return 'خطأ '+r.status+': '+t.slice(0,220)}
+function findUrl(o){if(!o||typeof o!=='object')return null;for(const k of['video','image','audio'])if(o[k]&&o[k].url)return o[k].url;
+  if(Array.isArray(o.images)&&o.images[0])return o.images[0].url;
+  for(const k in o){const v=o[k];if(typeof v==='string'&&/^https?:.*\.(mp4|webm|mov|png|jpe?g|webp|mp3|wav)/i.test(v))return v;if(v&&typeof v==='object'){const u=findUrl(v);if(u)return u}}return null}
 
-async function buildScenes(W,H){
-  const st=$('vd-status');const out=[];
-  if(V.mode==='txt2vid'){
-    const lines=$('vd-lines').value.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,8);
-    if(!lines.length)throw new Error('اكتب مشهداً واحداً على الأقل');
-    let d=0;st.textContent='⏳ الذكاء الاصطناعي يصنع '+lines.length+' مشاهد...';
-    const imgs=await Promise.all(lines.map(l=>loadRetry(aiURL(l,$('vd-style').value,W,H,Math.floor(Math.random()*1e6))).then(i=>{d++;st.textContent='⏳ تم '+d+' من '+lines.length;return i})));
-    imgs.forEach((img,i)=>out.push({img,caption:''}));out.push({end:true});return out}
-  if(V.mode==='marketing'){
-    const name=$('vd-name').value.trim(),offer=$('vd-offer').value.trim(),price=$('vd-price').value.trim();
-    if(!name)throw new Error('اكتب اسم المنتج');
-    let imgs=[];
-    if(V.scenes.length){imgs=await Promise.all(V.scenes.map(s=>loadImg(s.src)))}
-    else{st.textContent='⏳ الذكاء الاصطناعي يصنع صور المنتج...';
-      const ps=[name+', product hero shot',name+', close-up detail',name+', in use, lifestyle'];
-      imgs=await Promise.all(ps.map((p,k)=>loadRetry(aiURL(p,k==2?'lifestyle':'studio',W,H,Math.floor(Math.random()*1e6)))))}
-    const caps=[name,offer,price?('بـ '+price+' فقط'):'',P.cta+' 📞'].filter(Boolean);
-    const n=Math.max(imgs.length,Math.min(caps.length,3));
-    for(let i=0;i<n;i++)out.push({img:imgs[i%imgs.length],caption:caps[i]||'',price:i===n-1&&price?price:''});
-    out.push({end:true,title:name,price});return out}
-  if(!V.scenes.length)throw new Error('أضف صورة واحدة على الأقل');
-  const imgs=await Promise.all(V.scenes.map(s=>loadImg(s.src)));
-  imgs.forEach((img,i)=>out.push({img,caption:V.scenes[i].caption||''}));out.push({end:true});return out}
+/* ================= ملفات ================= */
+const loadImg=u=>new Promise((res,rej)=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>res(i);i.onerror=()=>rej(Error('تعذّر تحميل الصورة'));i.src=u});
+async function imgToData(u){const im=await loadImg(u),s=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.9)}
+const fileToData=f=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(f)});
+const vidDur=u=>new Promise((res,rej)=>{const v=document.createElement('video');v.preload='metadata';v.onloadedmetadata=()=>res(v.duration);v.onerror=()=>rej(Error('تعذّر قراءة الفيديو'));v.src=u});
+function dims(r){return r==='9:16'?[720,1280]:r==='16:9'?[1280,720]:[1080,1080]}
 
-function drawCover(x,img,W,H,z,ox,oy){const s=Math.max(W/img.width,H/img.height)*z;const w=img.width*s,h=img.height*s;
-  x.drawImage(img,(W-w)/2+ox*(w-W)/2,(H-h)/2+oy*(h-H)/2,w,h)}
-function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
+/* ================= رسم النص والفلاتر ================= */
+function drawText(ctx,txt,W,H,pos,col,size){if(!txt)return;const fs=size||Math.round(W/13);ctx.font=`800 ${fs}px Cairo, sans-serif`;ctx.textAlign='center';ctx.direction='rtl';
+  const words=txt.split(' '),lines=[];let ln='';for(const w of words){const t=ln?ln+' '+w:w;if(ctx.measureText(t).width>W*.86&&ln){lines.push(ln);ln=w}else ln=t}if(ln)lines.push(ln);
+  const lh=fs*1.35,total=lines.length*lh;let y=pos==='top'?H*.1+fs:pos==='mid'?H/2-total/2+fs:H*.9-total+fs;
+  ctx.lineJoin='round';ctx.lineWidth=fs/6;ctx.strokeStyle='#000';ctx.fillStyle=col||'#fff';
+  for(const l of lines){ctx.strokeText(l,W/2,y);ctx.fillText(l,W/2,y);y+=lh}}
+function cover(ctx,im,W,H,zoom=1){const iw=im.videoWidth||im.width,ih=im.videoHeight||im.height,s=Math.max(W/iw,H/ih)*zoom,w=iw*s,h=ih*s;ctx.drawImage(im,(W-w)/2,(H-h)/2,w,h)}
+async function editImage(im,o){const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d');x.filter=o.flt||'none';x.drawImage(im,0,0);x.filter='none';
+  drawText(x,o.txt,c.width,c.height,o.pos,o.col);return new Promise(r=>c.toBlob(r,'image/png'))}
 
-function drawFrame(x,sc,i,t,W,H,fx){
-  const u=Math.min(W,H)/1080;x.save();x.direction='rtl';x.textAlign='center';x.textBaseline='alphabetic';
-  if(sc.end){
-    const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#0b0b12');g.addColorStop(1,'#2a1846');x.fillStyle=g;x.fillRect(0,0,W,H);
-    const a=Math.min(1,t*3);x.globalAlpha=a;let y=H*.32;
-    if(logoImg){const s=260*u;const lh=s*logoImg.height/logoImg.width;x.drawImage(logoImg,W/2-s/2,y-lh/2,s,lh);y+=lh/2+90*u}
-    x.font='800 '+Math.round(84*u)+'px Cairo, sans-serif';x.fillStyle=P.color;x.fillText(sc.title||P.name,W/2,y);y+=110*u;
-    if(sc.price){x.font='800 '+Math.round(70*u)+'px Cairo, sans-serif';x.fillStyle='#fff';x.fillText(sc.price,W/2,y);y+=110*u}
-    const sc2=1+.06*Math.sin(t*Math.PI*4);x.save();x.translate(W/2,y);x.scale(sc2,sc2);
-    x.font='800 '+Math.round(56*u)+'px Cairo, sans-serif';const tw=x.measureText(P.cta).width+90*u;
-    x.fillStyle=P.color;roundRect(x,-tw/2,-70*u,tw,100*u,50*u);x.fill();x.fillStyle='#111';x.fillText(P.cta,0,0);x.restore();y+=140*u;
-    x.font='600 '+Math.round(44*u)+'px Cairo, sans-serif';x.fillStyle='#fff';x.direction='ltr';
-    if(P.phone){x.fillText('📞 '+P.phone,W/2,y);y+=70*u}if(P.site)x.fillText('🌐 '+P.site,W/2,y);
-    x.restore();return}
-  const e=ease(t);let kind=fx==='mix'?(i%3==0?'zoom':i%3==1?'pan':'zoomout'):fx;
-  let z=1.08,ox=0,oy=0;
-  if(kind==='zoom')z=1.02+.16*e;else if(kind==='zoomout')z=1.18-.14*e;else{z=1.18;ox=(i%2?1:-1)*(e*2-1)}
-  x.fillStyle='#000';x.fillRect(0,0,W,H);drawCover(x,sc.img,W,H,z,ox,oy);
-  const g=x.createLinearGradient(0,H*.5,0,H);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.8)');x.fillStyle=g;x.fillRect(0,H*.5,W,H*.5);
-  if(sc.caption){const a=Math.min(1,t*4);x.globalAlpha=a;const dy=(1-a)*60*u;
-    x.font='800 '+Math.round(76*u)+'px Cairo, sans-serif';x.fillStyle='#fff';x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=18*u;
-    const L=wrap(x,sc.caption,W*.86);L.forEach((l,k)=>x.fillText(l,W/2,H-210*u-(L.length-1-k)*92*u+dy));x.shadowBlur=0;x.globalAlpha=1}
-  // brand bar
-  x.font='600 '+Math.round(30*u)+'px Cairo, sans-serif';x.fillStyle='rgba(255,255,255,.92)';
-  x.fillText([P.name,P.phone].filter(Boolean).join('  •  '),W/2,H-80*u);
-  x.fillStyle=P.color;x.fillRect(W*.3,H-55*u,W*.4,5*u);
-  if(logoImg){const s=130*u;x.globalAlpha=.95;x.drawImage(logoImg,W-s-28*u,28*u,s,s*logoImg.height/logoImg.width)}
-  x.restore()}
+/* ================= التسجيل ================= */
+function pickMime(){return['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9,opus','video/webm'].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m))}
+function startRec(canvas,audioTracks){const mime=pickMime();if(!mime)throw Error('هاتفك لا يدعم تسجيل الفيديو في المتصفح، جرّب Chrome');
+  const st=canvas.captureStream(30);(audioTracks||[]).forEach(t=>st.addTrack(t));const rec=new MediaRecorder(st,{mimeType:mime,videoBitsPerSecond:6e6}),ch=[];
+  rec.ondataavailable=e=>e.data.size&&ch.push(e.data);rec.start(250);
+  return{stop:()=>new Promise(r=>{rec.onstop=()=>r(new Blob(ch,{type:mime.split(';')[0]}));rec.stop()})}}
+async function slideshow(imgs,o){const[W,H]=dims(o.ratio),c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  const per=o.per||3,fade=.6,dur=imgs.length*per;let tracks=[],au,ac;
+  if(o.music){ac=new AudioContext();await ac.resume();au=new Audio(o.music.url);const src=ac.createMediaElementSource(au),dst=ac.createMediaStreamDestination();src.connect(dst);tracks=dst.stream.getAudioTracks()}
+  const draw=t=>{const i=Math.min(imgs.length-1,Math.floor(t/per)),lt=t-i*per;x.fillStyle='#000';x.fillRect(0,0,W,H);
+    x.globalAlpha=1;cover(x,imgs[i],W,H,1+.08*lt/per);
+    if(lt>per-fade&&i<imgs.length-1){x.globalAlpha=(lt-(per-fade))/fade;cover(x,imgs[i+1],W,H,1)}x.globalAlpha=1;
+    if(o.title)drawText(x,o.title,W,H,'bot','#fff')};
+  draw(0);const rec=startRec(c,tracks);if(au)au.play().catch(()=>{});const t0=performance.now();
+  await new Promise(res=>{const loop=()=>{const t=(performance.now()-t0)/1000;draw(Math.min(t,dur-.01));setStatus(`جاري تركيب الفيديو... ${Math.min(100,Math.round(t/dur*100))}%`);t<dur?requestAnimationFrame(loop):res()};loop()});
+  const b=await rec.stop();if(au)au.pause();if(ac)ac.close();return{type:'video',blob:b}}
+async function recordVideo(url,start,end,o={}){const v=document.createElement('video');v.src=url;v.playsInline=true;v.crossOrigin='anonymous';
+  await new Promise((r,j)=>{v.onloadedmetadata=r;v.onerror=()=>j(Error('تعذّر فتح الفيديو'))});
+  const s=Math.min(1,1280/Math.max(v.videoWidth,v.videoHeight)),W=Math.round(v.videoWidth*s/2)*2,H=Math.round(v.videoHeight*s/2)*2;
+  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  const ac=new AudioContext();await ac.resume();const src=ac.createMediaElementSource(v),dst=ac.createMediaStreamDestination();src.connect(dst);
+  v.currentTime=start;await new Promise(r=>v.onseeked=r);
+  const draw=()=>{x.filter=o.flt||'none';x.drawImage(v,0,0,W,H);x.filter='none';
+    if(o.txt)drawText(x,o.txt,W,H,o.pos,o.col);
+    if(o.subs){const t=v.currentTime,sg=o.subs.find(z=>t>=z.s&&t<=z.e);if(sg)drawText(x,sg.t,W,H,'bot',o.col,Math.round(W/16))}};
+  draw();const rec=startRec(c,dst.stream.getAudioTracks());await v.play();
+  await new Promise(res=>{const loop=()=>{draw();setStatus(`جاري التسجيل... ${Math.round((v.currentTime-start)/(end-start)*100)}% (اترك الشاشة مفتوحة)`);(v.currentTime<end&&!v.ended)?requestAnimationFrame(loop):res()};loop()});
+  v.pause();const b=await rec.stop();ac.close();return b}
+function toSrt(segs){const f=s=>{const h=String(Math.floor(s/3600)).padStart(2,'0'),m=String(Math.floor(s%3600/60)).padStart(2,'0'),sec=(s%60).toFixed(3).padStart(6,'0').replace('.',',');return `${h}:${m}:${sec}`};
+  return segs.map((z,i)=>`${i+1}\n${f(z.s)} --> ${f(z.e)}\n${z.t}\n`).join('\n')}
 
-function pickMime(){const c=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'];
-  for(const m of c)if(window.MediaRecorder&&MediaRecorder.isTypeSupported(m))return m;return ''}
+/* ================= نص إعلاني ================= */
+function makeCaption(v){const n=v.name||'منتجنا',p=v.price,o=v.old,f=v.feat,site='thbigprojects.com';
+  if(v.lang==='dr')return `🔥 عرض خاص على ${n}! 🔥\n\n${f?'✅ '+f+'\n':''}${o?'❌ الثمن القديم: '+o+' درهم\n':''}${p?'💰 الثمن دابا غير: '+p+' درهم\n':''}🚚 التوصيل لجميع المدن المغربية\n💵 الخلاص عند الاستلام\n\n📲 طلب دابا قبل ما يسالي الستوك!\n🌐 ${site}`;
+  if(v.lang==='ar')return `🔥 عرض حصري على ${n}! 🔥\n\n${f?'✅ '+f+'\n':''}${o?'❌ السعر السابق: '+o+' درهم\n':''}${p?'💰 السعر الآن: '+p+' درهم فقط\n':''}🚚 توصيل إلى جميع مدن المغرب\n💵 الدفع عند الاستلام\n\n📲 اطلب الآن، الكمية محدودة!\n🌐 ${site}`;
+  return `🔥 Offre spéciale : ${n} ! 🔥\n\n${f?'✅ '+f+'\n':''}${o?'❌ Ancien prix : '+o+' DH\n':''}${p?'💰 Prix actuel : '+p+' DH seulement\n':''}🚚 Livraison partout au Maroc\n💵 Paiement à la livraison\n\n📲 Commandez maintenant, stock limité !\n🌐 ${site}`}
 
-async function makeVideo(){
-  const st=$('vd-status'),btn=$('vd-go');if(!window.MediaRecorder){alert('متصفحك لا يدعم إنشاء الفيديو. استعمل Chrome.');return}
-  const [W,H]=DIMS[$('vd-ratio').value];const dur=+$('vd-dur').value*1000,fx=$('vd-fx').value;
-  btn.disabled=true;$('vd-out').innerHTML='';
-  try{await document.fonts.load('800 40px Cairo');}catch(e){}
-  let scenes;try{scenes=await buildScenes(W,H)}catch(e){st.textContent='⚠️ '+(e.message==='load'||e.message==='timeout'?'تعذر تحميل صورة من الذكاء الاصطناعي، أعد المحاولة':e.message);btn.disabled=false;return}
-  const cv=$('cv');cv.width=W;cv.height=H;const x=cv.getContext('2d');
-  const mime=pickMime();const stream=cv.captureStream(30);const rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:5e6}:{});
-  const chunks=[];rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
-  const total=scenes.length*dur,FADE=400;
-  st.textContent='🎥 جاري تسجيل الفيديو... ابقَ في هذه الصفحة';
-  await new Promise(resolve=>{
-    rec.onstop=resolve;rec.start(250);const t0=performance.now();
-    (function loop(){const el=performance.now()-t0;
-      if(el>=total){drawFrame(x,scenes[scenes.length-1],scenes.length-1,1,W,H,fx);setTimeout(()=>rec.stop(),150);return}
-      const i=Math.floor(el/dur),t=(el%dur)/dur;drawFrame(x,scenes[i],i,t,W,H,fx);
-      const rem=dur-(el%dur);if(rem<FADE&&i<scenes.length-1){x.save();x.globalAlpha=1-rem/FADE;drawFrame(x,scenes[i+1],i+1,0,W,H,fx);x.restore()}
-      st.textContent='🎥 جاري التسجيل '+Math.min(100,Math.round(el/total*100))+'%';requestAnimationFrame(loop)})()});
-  const type=(rec.mimeType||mime||'video/webm').split(';')[0];const blob=new Blob(chunks,{type});const url=URL.createObjectURL(blob);
-  const ext=type.includes('mp4')?'mp4':'webm';
-  $('vd-out').innerHTML='<video controls playsinline loop src="'+url+'"></video>';
-  const b=document.createElement('button');b.className='btn';b.textContent='⬇️ تحميل الفيديو ('+ext.toUpperCase()+')';b.onclick=()=>download(url,'thbig-ai-video.'+ext);$('vd-out').appendChild(b);
-  st.textContent='✅ الفيديو جاهز'+(ext==='webm'?' — إن لم يقبله تطبيق ما، حوّله إلى MP4 أو ارفعه مباشرة على فيسبوك (يقبله)':'');
-  btn.disabled=false}
+/* ================= المسودات (IndexedDB) ================= */
+let dbp=null;function db(){return dbp=dbp||new Promise((r,j)=>{const q=indexedDB.open('thbig-ai',1);q.onupgradeneeded=()=>q.result.createObjectStore('d',{keyPath:'id',autoIncrement:true});q.onsuccess=()=>r(q.result);q.onerror=j})}
+async function tx(mode,fn){const d=await db();return new Promise((r,j)=>{const t=d.transaction('d',mode),s=t.objectStore('d'),q=fn(s);t.oncomplete=()=>r(q&&q.result);t.onerror=j})}
+async function addDraft(x){try{await tx('readwrite',s=>s.add({type:x.type,url:x.url||null,blob:x.blob||null,text:x.text||null,title:x.title,at:Date.now()}))}catch(e){}}
+async function allDrafts(){try{return((await tx('readonly',s=>s.getAll()))||[]).sort((a,b)=>b.at-a.at)}catch(e){return[]}}
+async function delDraft(id){await tx('readwrite',s=>s.delete(id));renderDrafts();renderRecent()}
+function draftEl(d){const e=document.createElement('div');e.className='dr';const s=d.url||(d.blob?URL.createObjectURL(d.blob):'');
+  const m=d.type==='video'?`<video src="${s}" muted loop playsinline preload="metadata"></video>`:d.type==='audio'?`<div class="aud">🎙️</div>`:d.type==='text'?`<div class="aud">✍️</div>`:`<img src="${s}" loading="lazy">`;
+  e.innerHTML=`${m}<div class="bar"><span>${d.title||''}</span><span><button class="o">👁️</button> <button class="x">🗑️</button></span></div>`;
+  const vv=e.querySelector('video');if(vv)vv.onclick=()=>vv.paused?vv.play():vv.pause();
+  e.querySelector('.x').onclick=()=>{if(confirm('حذف هذا العمل؟'))delDraft(d.id)};
+  e.querySelector('.o').onclick=()=>{openView(d)};return e}
+function openView(d){$('result').innerHTML='';$('tTitle').textContent=d.title||'';$('form').innerHTML='<p class="note">من المسودات</p>';setStatus('');showOne({...d});
+  document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('on',x.id==='toolScr'));scrollTo(0,0)}
+async function renderList(el,lim){const a=(await allDrafts()).slice(0,lim||999);el.innerHTML='';if(!a.length){el.innerHTML=`<div class="empty">${lim?'ابدأ بإنشاء أول إعلان لك ✨':'لا توجد مسودات بعد'}</div>`;return}a.forEach(d=>el.appendChild(draftEl(d)))}
+const renderDrafts=()=>renderList($('allDrafts'));const renderRecent=()=>renderList($('recent'),4);
 
-/* ---------- helpers ---------- */
-function wrap(x,text,maxW){const ws=text.split(/\s+/);const L=[];let line='';
-  for(const w of ws){const t=line?line+' '+w:w;if(x.measureText(t).width>maxW&&line){L.push(line);line=w}else line=t}if(line)L.push(line);return L}
-function roundRect(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
-async function download(url,name){try{let href=url;if(url.startsWith('http')){const r=await fetch(url);href=URL.createObjectURL(await r.blob())}
-  const a=document.createElement('a');a.href=href;a.download=name;document.body.appendChild(a);a.click();a.remove()}catch(e){window.open(url,'_blank')}}
+/* ================= خاص بي ================= */
+function renderMe(){$('key').value=LS.get('falKey','');const m=M();$('models').innerHTML=Object.keys(DEFAULT_MODELS).map(k=>`<label class="l">${MODEL_NAMES[k]}</label><input type="text" dir="ltr" data-m="${k}" value="${m[k]}">`).join('')}
+function saveKey(){LS.set('falKey',$('key').value.trim());toast('تم حفظ المفتاح')}
+function toggleKey(){const k=$('key');k.type=k.type==='password'?'text':'password'}
+function saveModels(){const o={};document.querySelectorAll('[data-m]').forEach(i=>o[i.dataset.m]=i.value.trim());LS.set('models',o);toast('تم الحفظ')}
+function resetModels(){LS.set('models',{});renderMe();toast('تم الاسترجاع')}
 
-/* ---------- copywriting ---------- */
-function genCopy(){
-  const n=$('cp-name').value.trim()||'منتجنا',b=$('cp-benefit').value.trim(),p=$('cp-price').value.trim(),o=$('cp-offer').value.trim();
-  const ph=P.phone,site=P.site,cta=P.cta;
-  const tag='#'+n.replace(/\s+/g,'_')+' #المغرب #تسوق_اونلاين #'+(P.name||'THBIG').replace(/\s+/g,'_');
-  const blocks=[
-   ['منشور فيسبوك / إنستغرام','✨ '+n+' ✨\n\n'+(b?'✅ '+b+'\n':'')+(o?'🚚 '+o+'\n':'')+(p?'💰 السعر: '+p+'\n':'')+'💵 الدفع عند الاستلام\n\n👈 '+cta+' عبر واتساب: '+ph+(site?'\n🌐 '+site:'')+'\n\n'+tag],
-   ['إعلان قصير (Reels / ستوري)','🔥 '+n+(p?' بـ '+p+' فقط':'')+'!\n'+(o||b||'الكمية محدودة')+' – '+cta+' 📲 '+ph],
-   ['رسالة واتساب','السلام عليكم 👋\nيسعدنا نقدّم ليكم '+n+(b?' – '+b:'')+'.\n'+(p?'الثمن: '+p+'\n':'')+(o?o+'\n':'')+'باش تطلب صيفط لينا: الاسم + المدينة + العنوان ✅'],
-   ['عناوين إعلانية','• '+n+' الذي تبحث عنه!\n• '+(b||'جودة عالية')+' بثمن مناسب\n• لا تفوّت العرض: '+(o||'الكمية محدودة')+'\n• '+n+'… جربه وما غاتندمش 💯'],
-   ['بالدارجة','واش كتقلب على '+n+'؟ 😍\n'+(b?b+' 👌\n':'')+(p?'غير بـ '+p+'\n':'')+'التوصيل لجميع المدن والخلاص عند الاستلام 🚚\nكليكي على الزر وطلب دابا!']];
-  $('cp-out').innerHTML='';blocks.forEach(([t,txt])=>{const c=document.createElement('div');c.className='card';
-    c.innerHTML='<small>'+t+'</small><pre></pre><button class="cp">📋 نسخ</button>';c.querySelector('pre').textContent=txt;
-    c.querySelector('.cp').onclick=e=>{navigator.clipboard.writeText(txt).then(()=>e.target.textContent='✅ تم النسخ')};$('cp-out').appendChild(c)})}
-
-/* ---------- templates ---------- */
-const TPL=[
- {ic:'🔥',t:'عرض تخفيض',d:'فيديو تسويقي بسعر مشطوب',mode:'marketing',f:{name:'',offer:'تخفيض 30% لفترة محدودة',price:''}},
- {ic:'🌿',t:'منتج طبيعي مغربي',d:'زيوت، عسل، أعشاب…',mode:'txt2vid',lines:'moroccan argan oil bottle on wooden table\nmoroccan woman applying natural oil on hair\nargan trees in moroccan countryside at sunset',style:'nature'},
- {ic:'👗',t:'قفطان مغربي',d:'عرض أزياء تقليدية',mode:'txt2vid',lines:'elegant moroccan caftan with gold embroidery on mannequin\nmoroccan woman wearing luxury caftan in riad\nclose-up of handmade caftan embroidery details',style:'luxury'},
- {ic:'🚀',t:'إطلاق منتج جديد',d:'مشاهد سينمائية',mode:'marketing',f:{name:'',offer:'جديد في المتجر',price:''}},
- {ic:'🚚',t:'توصيل مجاني',d:'دفع عند الاستلام',mode:'marketing',f:{name:'',offer:'توصيل مجاني لجميع المدن – الدفع عند الاستلام',price:''}},
- {ic:'💄',t:'مستحضرات تجميل',d:'صور فاخرة للمنتج',mode:'txt2vid',lines:'luxury skincare cream jar on marble with flowers\nwoman with glowing skin applying cream\nset of cosmetic products elegant display',style:'luxury'}];
-function renderTpl(){const l=$('tp-list');l.innerHTML='<div class="grid"></div>';TPL.forEach(tp=>{const d=document.createElement('div');d.className='tile';
-  d.innerHTML='<div class="ic">'+tp.ic+'</div><h4>'+tp.t+'</h4><p>'+tp.d+'</p>';d.onclick=()=>useTpl(tp);l.firstChild.appendChild(d)})}
-function useTpl(tp){openVideo(tp.mode);if(tp.f){$('vd-name').value=tp.f.name;$('vd-offer').value=tp.f.offer;$('vd-price').value=tp.f.price}
-  if(tp.lines){$('vd-lines').value=tp.lines;$('vd-style').value=tp.style}}
-
-/* ---------- drafts ---------- */
-function saveDraft(){const ds=LS.get('tai_drafts',[]);
-  const d={id:Date.now(),mode:V.mode,date:new Date().toLocaleString('ar-MA'),name:$('vd-name').value,offer:$('vd-offer').value,price:$('vd-price').value,
-    lines:$('vd-lines').value,style:$('vd-style').value,scenes:V.scenes};
-  ds.unshift(d);if(LS.set('tai_drafts',ds.slice(0,20)))$('vd-status').textContent='✅ حُفظ في المسودات';
-  else{d.scenes=[];ds[0]=d;$('vd-status').textContent=LS.set('tai_drafts',ds.slice(0,20))?'✅ حُفظ (بدون الصور، المساحة ممتلئة)':'⚠️ تعذر الحفظ'}}
-function renderDrafts(){const ds=LS.get('tai_drafts',[]),l=$('dr-list');if(!ds.length){l.innerHTML='<div class="empty">لا توجد مسودات بعد</div>';return}
-  l.innerHTML='';ds.forEach((d,i)=>{const c=document.createElement('div');c.className='card draft';
-    c.innerHTML='<img '+(d.scenes&&d.scenes[0]?'src="'+d.scenes[0].src+'"':'')+'><div><b></b><p></p></div><button>🗑️</button>';
-    c.querySelector('b').textContent=d.name||(d.lines||'').split('\n')[0]||MODES[d.mode];c.querySelector('p').textContent=MODES[d.mode]+' • '+d.date;
-    c.querySelector('button').onclick=e=>{e.stopPropagation();ds.splice(i,1);LS.set('tai_drafts',ds);renderDrafts()};
-    c.onclick=()=>{openVideo(d.mode);V.scenes=d.scenes||[];$('vd-name').value=d.name||'';$('vd-offer').value=d.offer||'';$('vd-price').value=d.price||'';
-      $('vd-lines').value=d.lines||'';$('vd-style').value=d.style||'studio';renderThumbs()};l.appendChild(c)})}
-
-loadLogo();renderTpl();
+renderCards();renderPicks();renderRecent();
 </script>
 </body>
 </html>
