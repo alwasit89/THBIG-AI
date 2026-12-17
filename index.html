@@ -248,7 +248,7 @@ const DUR=['dur','مدة الفيديو',[['5','5 ثوانٍ'],['10','10 ثوا�
 /* ================= تعريف الأدوات ================= */
 const TOOLS={
  t2v:{t:'النص إلى فيديو',f:[['chips',['engine','المحرك',[['seed','Seedance'],['veo','Veo3'],['kling','Kling']]]],['text','prompt','صف الفيديو الذي تريده','مثال: زجاجة زيت أركان على طاولة خشبية، إضاءة دافئة، الكاميرا تدور ببطء',1],['chips',RATIO],['chips',DUR]],
-   run:async v=>{need(v.prompt,'اكتب وصفاً');const e=v.engine,inp={prompt:v.prompt,aspect_ratio:v.ratio};if(e!=='veo')inp.duration=v.dur;return api(M()['t2v_'+e],inp,'video')}},
+   run:async v=>{need(v.prompt,'اكتب وصفاً');const e=v.engine,inp={prompt:v.prompt,aspect_ratio:v.ratio};if(e==='veo'&&v.ratio==='1:1')inp.aspect_ratio='9:16';if(e!=='veo')inp.duration=v.dur;return api(M()['t2v_'+e],inp,'video')}},
  i2v:{t:'صورة إلى فيديو',f:[['chips',['engine','المحرك',[['seed','Seedance'],['kling','Kling']]]],['img','img','صورة المنتج'],['text','prompt','كيف تريد أن تتحرك الصورة؟','مثال: الكاميرا تقترب ببطء، أوراق الورد تتساقط حول المنتج',1],['chips',DUR]],
    run:async v=>{needImg(v.img);return api(M()['i2v_'+v.engine],{prompt:v.prompt||'Smooth cinematic product commercial, gentle camera movement',image_url:await v.img.data(),duration:v.dur},'video')}},
  ad:{t:'فيديو تسويقي',f:[['img','img','صورة المنتج'],['text','prompt','اسم المنتج والعرض','مثال: زيت أركان أصلي، تخفيض 30%، توصيل مجاني لكل المغرب',1],['chips',['style','الأسلوب',[['lux','فاخر'],['energy','حماسي'],['natural','طبيعي']]]],['chips',DUR]],
@@ -351,7 +351,7 @@ function openTool(id){curTool=id;vals={};const T=TOOLS[id];$('tTitle').textConte
    const acc={img:'image/*',imgs:'image/*',video:'video/*',media:'image/*,video/*',audio:'audio/*'}[type];
    return `<label class="l">${b}</label><div class="drop"><span id="dz_${a}">${type==='audio'?'🎵 اختر ملف موسيقى':'📷 اضغط للاختيار من الهاتف'}</span><input type="file" accept="${acc}" ${type==='imgs'?'multiple':''} onchange="pick(this,'${type}','${a}')"></div>`}).join('');
   $('form').querySelectorAll('[data-chips]').forEach(c=>c.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;c.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');vals[c.dataset.chips]=b.dataset.v});
-  $('runBtn').textContent=T.local?'⚡ ابدأ':'✨ إنشاء الآن';$('result').innerHTML='';setStatus('');go('toolScr')}
+  $('runBtn').style.display='';$('runBtn').textContent=T.local?'⚡ ابدأ':'✨ إنشاء الآن';$('result').innerHTML='';setStatus('');go('toolScr')}
 
 function wrapFile(f){const url=URL.createObjectURL(f),kind=f.type.startsWith('video')?'video':f.type.startsWith('audio')?'audio':'image';
   return{file:f,url,kind,data:()=>kind==='image'?imgToData(url):fileToData(f)}}
@@ -369,13 +369,15 @@ function needVid(x){if(!x)throw Error('اختر فيديو أولاً')}
 function setStatus(t){$('status').textContent=t}
 const sz=r=>r==='9:16'?'portrait_16_9':r==='16:9'?'landscape_16_9':'square_hd';
 
-async function runTool(){const T=TOOLS[curTool];
+let AC=null;function audioCtx(){try{if(!AC||AC.state==='closed')AC=new (window.AudioContext||window.webkitAudioContext)();AC.resume().catch(()=>{})}catch(e){}return AC}
+async function safePlay(m){try{await m.play()}catch(e){m.muted=true;await m.play()}}
+async function runTool(){const T=TOOLS[curTool];audioCtx();
   if(!T.local&&!LS.get('falKey','')){toast('أدخل مفتاح fal.ai أولاً');go('me');return}
   $('runBtn').disabled=true;$('prog').style.display='block';$('result').innerHTML='';setStatus(T.local?'جاري المعالجة...':'جاري الإرسال...');
   try{let r=await T.run(collect());r=Array.isArray(r)?r:[r];
     for(const x of r){x.title=x.title||$('tTitle').textContent;showOne(x);if(x.type!=='text'||curTool==='caption')await addDraft(x)}
     setStatus('✅ تم! حُفظ في المسودات');$('ndot').style.display='block'}
-  catch(e){console.error(e);setStatus('❌ '+(e.message==='Failed to fetch'?'تعذّر الاتصال. تحقق من الإنترنت.':e.message))}
+  catch(e){console.error(e);setStatus('❌ '+(e.message==='Failed to fetch'?'تعذّر الاتصال بـ fal.ai. تحقق من الإنترنت ومن المفتاح.':e.message))}
   finally{$('runBtn').disabled=false;$('prog').style.display='none'}}
 
 function srcOf(x){return x.url||(x.blob?(x._u=x._u||URL.createObjectURL(x.blob)):'')}
@@ -436,26 +438,26 @@ function startRec(canvas,audioTracks){const mime=pickMime();if(!mime)throw Error
   return{stop:()=>new Promise(r=>{rec.onstop=()=>r(new Blob(ch,{type:mime.split(';')[0]}));rec.stop()})}}
 async function slideshow(imgs,o){const[W,H]=dims(o.ratio),c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
   const per=o.per||3,fade=.6,dur=imgs.length*per;let tracks=[],au,ac;
-  if(o.music){ac=new AudioContext();await ac.resume();au=new Audio(o.music.url);const src=ac.createMediaElementSource(au),dst=ac.createMediaStreamDestination();src.connect(dst);tracks=dst.stream.getAudioTracks()}
+  if(o.music){ac=audioCtx();await ac.resume().catch(()=>{});au=new Audio(o.music.url);const src=ac.createMediaElementSource(au),dst=ac.createMediaStreamDestination();src.connect(dst);tracks=dst.stream.getAudioTracks()}
   const draw=t=>{const i=Math.min(imgs.length-1,Math.floor(t/per)),lt=t-i*per;x.fillStyle='#000';x.fillRect(0,0,W,H);
     x.globalAlpha=1;cover(x,imgs[i],W,H,1+.08*lt/per);
     if(lt>per-fade&&i<imgs.length-1){x.globalAlpha=(lt-(per-fade))/fade;cover(x,imgs[i+1],W,H,1)}x.globalAlpha=1;
     if(o.title)drawText(x,o.title,W,H,'bot','#fff')};
-  draw(0);const rec=startRec(c,tracks);if(au)au.play().catch(()=>{});const t0=performance.now();
+  draw(0);const rec=startRec(c,tracks);if(au)au.play().catch(()=>toast('تعذّر تشغيل الموسيقى'));const t0=performance.now();
   await new Promise(res=>{const loop=()=>{const t=(performance.now()-t0)/1000;draw(Math.min(t,dur-.01));setStatus(`جاري تركيب الفيديو... ${Math.min(100,Math.round(t/dur*100))}%`);t<dur?requestAnimationFrame(loop):res()};loop()});
-  const b=await rec.stop();if(au)au.pause();if(ac)ac.close();return{type:'video',blob:b}}
+  const b=await rec.stop();if(au)au.pause();return{type:'video',blob:b}}
 async function recordVideo(url,start,end,o={}){const v=document.createElement('video');v.src=url;v.playsInline=true;v.crossOrigin='anonymous';
   await new Promise((r,j)=>{v.onloadedmetadata=r;v.onerror=()=>j(Error('تعذّر فتح الفيديو'))});
   const s=Math.min(1,1280/Math.max(v.videoWidth,v.videoHeight)),W=Math.round(v.videoWidth*s/2)*2,H=Math.round(v.videoHeight*s/2)*2;
   const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
-  const ac=new AudioContext();await ac.resume();const src=ac.createMediaElementSource(v),dst=ac.createMediaStreamDestination();src.connect(dst);
+  const ac=audioCtx();await ac.resume().catch(()=>{});const src=ac.createMediaElementSource(v),dst=ac.createMediaStreamDestination();src.connect(dst);
   v.currentTime=start;await new Promise(r=>v.onseeked=r);
   const draw=()=>{x.filter=o.flt||'none';x.drawImage(v,0,0,W,H);x.filter='none';
     if(o.txt)drawText(x,o.txt,W,H,o.pos,o.col);
     if(o.subs){const t=v.currentTime,sg=o.subs.find(z=>t>=z.s&&t<=z.e);if(sg)drawText(x,sg.t,W,H,'bot',o.col,Math.round(W/16))}};
-  draw();const rec=startRec(c,dst.stream.getAudioTracks());await v.play();
+  draw();const rec=startRec(c,dst.stream.getAudioTracks());await safePlay(v);
   await new Promise(res=>{const loop=()=>{draw();setStatus(`جاري التسجيل... ${Math.round((v.currentTime-start)/(end-start)*100)}% (اترك الشاشة مفتوحة)`);(v.currentTime<end&&!v.ended)?requestAnimationFrame(loop):res()};loop()});
-  v.pause();const b=await rec.stop();ac.close();return b}
+  v.pause();const b=await rec.stop();try{src.disconnect()}catch(e){}return b}
 function toSrt(segs){const f=s=>{const h=String(Math.floor(s/3600)).padStart(2,'0'),m=String(Math.floor(s%3600/60)).padStart(2,'0'),sec=(s%60).toFixed(3).padStart(6,'0').replace('.',',');return `${h}:${m}:${sec}`};
   return segs.map((z,i)=>`${i+1}\n${f(z.s)} --> ${f(z.e)}\n${z.t}\n`).join('\n')}
 
@@ -477,7 +479,7 @@ function draftEl(d){const e=document.createElement('div');e.className='dr';const
   const vv=e.querySelector('video');if(vv)vv.onclick=()=>vv.paused?vv.play():vv.pause();
   e.querySelector('.x').onclick=()=>{if(confirm('حذف هذا العمل؟'))delDraft(d.id)};
   e.querySelector('.o').onclick=()=>{openView(d)};return e}
-function openView(d){$('result').innerHTML='';$('tTitle').textContent=d.title||'';$('form').innerHTML='<p class="note">من المسودات</p>';setStatus('');showOne({...d});
+function openView(d){$('runBtn').style.display='none';$('result').innerHTML='';$('tTitle').textContent=d.title||'';$('form').innerHTML='<p class="note">من المسودات</p>';setStatus('');showOne({...d});
   document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('on',x.id==='toolScr'));scrollTo(0,0)}
 async function renderList(el,lim){const a=(await allDrafts()).slice(0,lim||999);el.innerHTML='';if(!a.length){el.innerHTML=`<div class="empty">${lim?'ابدأ بإنشاء أول إعلان لك ✨':'لا توجد مسودات بعد'}</div>`;return}a.forEach(d=>el.appendChild(draftEl(d)))}
 const renderDrafts=()=>renderList($('allDrafts'));const renderRecent=()=>renderList($('recent'),4);
